@@ -338,7 +338,7 @@ static ds_eval_value ds_eval_common_dice(ds_eval_context *ctx,
     offset += (size_t)snprintf(output.detail + offset, sizeof(output.detail) - offset,
                               "%" PRId64 "D%" PRId64 "=[", count, faces);
     for (i = 0; i < (uint32_t)count && offset + 32 < sizeof(output.detail); ++i) {
-        if (i >= 100) { offset += (size_t)snprintf(output.detail + offset, sizeof(output.detail) - offset, "..."); break; }
+        if (i >= DICESCRIPT_MAX_SAMPLES) { offset += (size_t)snprintf(output.detail + offset, sizeof(output.detail) - offset, "..."); break; }
         offset += (size_t)snprintf(output.detail + offset, sizeof(output.detail) - offset,
                                   "%s%" PRId64, i == 0 ? "" : ",", rolls[i]);
     }
@@ -372,7 +372,8 @@ static ds_eval_value ds_eval_coc(ds_eval_context *ctx, const ds_node_t *node,
                                       "%s%" PRId64, i == 0 ? "" : " ", digit);
         }
         if (is_bonus) {
-            if (digit < chosen || (units != 0 && digit == 0)) chosen = digit;
+            /* A tens die of 0 on a unit of 0 reads as 100, never as an improvement. */
+            if (die == 10 ? units != 0 : digit < chosen) chosen = digit;
         } else {
             if (digit > chosen || (units == 0 && die == 10)) chosen = die;
         }
@@ -384,17 +385,52 @@ static ds_eval_value ds_eval_coc(ds_eval_context *ctx, const ds_node_t *node,
 
 static ds_eval_value ds_eval_fate(ds_eval_context *ctx) {
     int64_t sum = 0;
-    char detail[32] = "4dF=[";
-    size_t offset = strlen(detail);
+    char detail[8] = "";
     int i;
     for (i = 0; i < 4; ++i) {
         int64_t value = ds_roll_die(ctx, 3) - 2;
         sum += value;
-        offset += (size_t)snprintf(detail + offset, sizeof(detail) - offset,
-                                  "%s%c", i == 0 ? "" : ",", value < 0 ? '-' : value > 0 ? '+' : '0');
+        detail[i] = value < 0 ? '-' : value > 0 ? '+' : '0';
     }
-    (void)snprintf(detail + offset, sizeof(detail) - offset, "]=%" PRId64, sum);
     return ds_int_value(sum, detail);
+}
+
+/* "{2,5*,<9*>},{4}": every round of a pool. Large pools are left out. */
+typedef struct ds_pool_detail {
+    int visible;
+    size_t offset;
+    char text[DS_VALUE_DETAIL - 128];
+} ds_pool_detail;
+
+static void ds_pool_detail_init(ds_pool_detail *detail, int64_t pool) {
+    detail->visible = pool < 15;
+    detail->offset = 0;
+    detail->text[0] = '\0';
+}
+
+static void ds_pool_detail_text(ds_pool_detail *detail, const char *text) {
+    const size_t length = strlen(text);
+    if (!detail->visible || detail->offset + length >= sizeof(detail->text)) return;
+    memcpy(detail->text + detail->offset, text, length + 1);
+    detail->offset += length;
+}
+
+static void ds_pool_detail_die(ds_pool_detail *detail, int64_t index, int64_t value,
+                               int success, int again) {
+    char text[40];
+    (void)snprintf(text, sizeof(text), "%s%s%" PRId64 "%s%s", index == 0 ? "" : ",",
+                   again ? "<" : "", value, success ? "*" : "", again ? ">" : "");
+    ds_pool_detail_text(detail, text);
+}
+
+static ds_eval_value ds_pool_value(int64_t value, const char *label, int64_t total,
+                                   uint32_t rounds, const ds_pool_detail *pool) {
+    char detail[DS_VALUE_DETAIL], round_text[32] = "";
+    const int visible = pool->visible && total <= 100;
+    if (rounds > 1) (void)snprintf(round_text, sizeof(round_text), " 轮数:%u", rounds);
+    (void)snprintf(detail, sizeof(detail), "%s%" PRId64 "/%" PRId64 "%s%s%s", label, value, total,
+                   round_text, visible ? " " : "", visible ? pool->text : "");
+    return ds_int_value(value, detail);
 }
 
 static ds_eval_value ds_eval_wod(ds_eval_context *ctx, const ds_node_t *node, uint32_t depth) {
@@ -405,6 +441,7 @@ static ds_eval_value ds_eval_wod(ds_eval_context *ctx, const ds_node_t *node, ui
     int64_t successes = 0, total = 0;
     uint32_t rounds = 0;
     const ds_node_t *option;
+    ds_pool_detail detail;
     if (!ds_to_integer(ctx, &pool_value, "WOD pool", &pool) ||
         !ds_to_integer(ctx, &add_value, "WOD add line", &add_line)) return ds_bad_value();
     for (option = node->third; option != NULL; option = option->next) {
@@ -419,6 +456,7 @@ static ds_eval_value ds_eval_wod(ds_eval_context *ctx, const ds_node_t *node, ui
         ds_set_eval_error(ctx, DICESCRIPT_ERROR_EVALUATION, "invalid WOD pool parameters");
         return ds_bad_value();
     }
+    ds_pool_detail_init(&detail, pool);
     while (pool > 0) {
         int64_t add_count = 0, i;
         if (++rounds > ctx->options.max_explosions) {
@@ -429,20 +467,20 @@ static ds_eval_value ds_eval_wod(ds_eval_context *ctx, const ds_node_t *node, ui
             ds_set_eval_error(ctx, DICESCRIPT_ERROR_LIMIT, "WOD total dice limit reached");
             return ds_bad_value();
         }
+        ds_pool_detail_text(&detail, rounds > 1 ? ",{" : "{");
         for (i = 0; i < pool; ++i) {
             int64_t roll = ds_roll_die(ctx, points);
-            if ((threshold_ge && roll >= threshold) || (!threshold_ge && roll <= threshold)) ++successes;
-            if (add_line != 0 && roll >= add_line) ++add_count;
+            const int success = threshold_ge ? roll >= threshold : roll <= threshold;
+            const int again = add_line != 0 && roll >= add_line;
+            successes += success;
+            add_count += again;
+            ds_pool_detail_die(&detail, i, roll, success, again);
         }
+        ds_pool_detail_text(&detail, "}");
         total += pool;
         pool = add_count;
     }
-    {
-        char detail[128];
-        (void)snprintf(detail, sizeof(detail), "WOD成功%" PRId64 "/%" PRId64 " 轮数:%u",
-                       successes, total, rounds);
-        return ds_int_value(successes, detail);
-    }
+    return ds_pool_value(successes, "成功", total, rounds, &detail);
 }
 
 static ds_eval_value ds_eval_double_cross(ds_eval_context *ctx, const ds_node_t *node, uint32_t depth) {
@@ -451,6 +489,7 @@ static ds_eval_value ds_eval_double_cross(ds_eval_context *ctx, const ds_node_t 
     int64_t pool = 0, add_line = 0, points = 10, result = 0, total = 0;
     uint32_t rounds = 0;
     const ds_node_t *option;
+    ds_pool_detail detail;
     if (!ds_to_integer(ctx, &pool_value, "DoubleCross pool", &pool) ||
         !ds_to_integer(ctx, &add_value, "DoubleCross critical line", &add_line)) return ds_bad_value();
     for (option = node->third; option != NULL; option = option->next) {
@@ -461,6 +500,7 @@ static ds_eval_value ds_eval_double_cross(ds_eval_context *ctx, const ds_node_t 
         ds_set_eval_error(ctx, DICESCRIPT_ERROR_EVALUATION, "invalid DoubleCross pool parameters");
         return ds_bad_value();
     }
+    ds_pool_detail_init(&detail, pool);
     while (pool > 0) {
         int64_t add_count = 0, round_max = 0, i;
         if (++rounds > ctx->options.max_explosions) {
@@ -471,11 +511,14 @@ static ds_eval_value ds_eval_double_cross(ds_eval_context *ctx, const ds_node_t 
             ds_set_eval_error(ctx, DICESCRIPT_ERROR_LIMIT, "DoubleCross total dice limit reached");
             return ds_bad_value();
         }
+        ds_pool_detail_text(&detail, rounds > 1 ? ",{" : "{");
         for (i = 0; i < pool; ++i) {
             int64_t roll = ds_roll_die(ctx, points);
             if (roll > round_max) round_max = roll;
             if (roll >= add_line) { ++add_count; round_max = 10; }
+            ds_pool_detail_die(&detail, i, roll, 0, roll >= add_line);
         }
+        ds_pool_detail_text(&detail, "}");
         if (ds_add_overflow(result, round_max, &result)) {
             ds_set_eval_error(ctx, DICESCRIPT_ERROR_EVALUATION, "DoubleCross result overflow");
             return ds_bad_value();
@@ -483,12 +526,7 @@ static ds_eval_value ds_eval_double_cross(ds_eval_context *ctx, const ds_node_t 
         total += pool;
         pool = add_count;
     }
-    {
-        char detail[128];
-        (void)snprintf(detail, sizeof(detail), "DoubleCross出目%" PRId64 "/%" PRId64 " 轮数:%u",
-                       result, total, rounds);
-        return ds_int_value(result, detail);
-    }
+    return ds_pool_value(result, result == 1 ? "大失败 出目" : "出目", total, rounds, &detail);
 }
 
 static ds_eval_value ds_eval_node(ds_eval_context *ctx, const ds_node_t *node, uint32_t depth) {

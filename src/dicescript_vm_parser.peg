@@ -103,11 +103,13 @@ st_name <- < '\'' (escape / !['\\] .)+ '\'' > {
          / st_ident_start+ (':' st_ident_start+)* {
                  $$ = ds_vm_ast(auxil, DS_AST_ST_NAME, NULL, NULL, NULL, $0s, $0e);
              }
-st_ident_start <- [A-Za-z_$] / [^\x00-\x7f]
+st_ident_start <- ident_start
 
 # Simple expressions only continue after a semicolon or line break. Block
 # statements may be followed directly, matching upstream stmtLines.
-statements <- h:statement_with_block sp t:statements {
+statements <- line_comment sp t:statements { $$ = t; }
+            / line_comment { $$ = NULL; }
+            / h:statement_with_block sp t:statements {
                   $$ = ds_vm_chain(h, t);
               }
              / h:statement_with_block { $$ = h; }
@@ -119,10 +121,9 @@ statements <- h:statement_with_block sp t:statements {
             / semicolons sp t:statements { $$ = t; }
             / semicolons { $$ = NULL; }
 
-semicolons <- (';' sp)+
+semicolons <- (sp ';' sp)+
 statement_separator <- semicolons { $$ = NULL; }
                      / [ \t]* ('\r\n' / '\n' / '\r') sp { $$ = NULL; }
-                     / [ \t]* line_comment sp { $$ = NULL; }
 
 statement_with_block <- s:if_statement { $$ = s; }
                       / s:while_statement { $$ = s; }
@@ -182,10 +183,14 @@ return_statement <- keyword_return boundary sp e:assignment {
 assignment <- l:identifier_node sp '=' !'=' sp r:assignment {
                   $$ = ds_vm_ast(auxil, DS_AST_ASSIGN, l, r, NULL, $0s, $0e);
               }
-            / l:ternary sp '=' !'=' sp r:assignment {
+            / l:assignment_target sp '=' !'=' sp r:assignment {
                   $$ = ds_vm_ast(auxil, DS_AST_ASSIGN, l, r, NULL, $0s, $0e);
               }
             / e:ternary { $$ = e; }
+
+# "1d6=3" is 1d6 followed by "=3", not an assignment.
+assignment_target <- '&' sp e:raw_primary { $$ = ds_vm_ast(auxil, DS_AST_RAW, e, NULL, NULL, $0s, $0e); }
+                   / e:raw_primary { $$ = e; }
 
 ternary <- c:logic_or sp '?' sp y:assignment sp ':' sp n:assignment {
                $$ = ds_vm_ast(auxil, DS_AST_TERNARY, c, y, n, $0s, $0e);
@@ -216,7 +221,7 @@ bitwise_or <- &{ @@ = ds_vm_bitwise_enabled(auxil); } l:bitwise_or sp '|' !'|' s
               }
             / e:bitwise_and { $$ = e; }
 
-bitwise_and <- &{ @@ = ds_vm_bitwise_enabled(auxil); } l:bitwise_and sp '&' !'&' !'(' sp r:comparison {
+bitwise_and <- &{ @@ = ds_vm_bitwise_enabled(auxil); } l:bitwise_and sp '&' !'&' sp r:comparison {
                    $$ = ds_vm_binary(auxil, DS_AST_BIT_AND, l, r, $0s, $0e);
                }
              / e:comparison { $$ = e; }
@@ -265,20 +270,27 @@ unary <- ('+' / "＋") sp e:dice { $$ = ds_vm_ast(auxil, DS_AST_POSITIVE, e, NUL
        / e:dice { $$ = e; }
 
 dice <- e:custom_dice { $$ = e; }
-       / l:dice sp [dD] sp r:dice_faces m:dice_modifiers {
-             $$ = ds_vm_ast(auxil, DS_AST_DICE, l, r, m, $0s, $0e);
-         }
-       / [dD] &(sp dice_operand_start) sp r:dice_faces m:dice_modifiers {
-             $$ = ds_vm_ast(auxil, DS_AST_DICE, NULL, r, m, $0s, $0e);
-         }
-       / l:postfix_no_special sp [dD] sp m:dice_modifiers special_dice_boundary {
-             $$ = ds_vm_ast(auxil, DS_AST_DICE, l, NULL, m, $0s, $0e);
-         }
-       / [dD] sp m:dice_modifiers special_dice_boundary {
-             $$ = ds_vm_ast(auxil, DS_AST_DICE, NULL, NULL, m, $0s, $0e);
-         }
+       / e:dice_roll { $$ = e; }
        / e:special_dice { $$ = e; }
        / e:postfix { $$ = e; }
+
+# Dice are written without spaces inside; anything that does not fit ends the
+# expression, e.g. "4df" is 4d followed by "f" and "1d6.5" is 1d6 and ".5".
+dice_roll <- l:dice_roll [dD] r:dice_operand m:dice_modifiers {
+                 $$ = ds_vm_ast(auxil, DS_AST_DICE, l, r, m, $0s, $0e);
+             }
+           / l:dice_operand [dD] r:dice_operand m:dice_modifiers {
+                 $$ = ds_vm_ast(auxil, DS_AST_DICE, l, r, m, $0s, $0e);
+             }
+           / [dD] r:dice_operand m:dice_modifiers_single {
+                 $$ = ds_vm_ast(auxil, DS_AST_DICE, NULL, r, m, $0s, $0e);
+             }
+           / l:dice_operand [dD] m:dice_modifiers {
+                 $$ = ds_vm_ast(auxil, DS_AST_DICE, l, NULL, m, $0s, $0e);
+             }
+           / [dD] &(dice_pair / special_dice_boundary) m:dice_modifiers_single {
+                 $$ = ds_vm_ast(auxil, DS_AST_DICE, NULL, NULL, m, $0s, $0e);
+             }
 
 custom_dice <- &{ @custom_length = (ptrdiff_t)ds_vm_custom_match(auxil, $0s); @@ = @custom_length > 0; }
                ( &{ @@ = (ptrdiff_t)($0e - $0s) < @custom_length; } . )+
@@ -286,69 +298,75 @@ custom_dice <- &{ @custom_length = (ptrdiff_t)ds_vm_custom_match(auxil, $0s); @@
                    $$ = ds_vm_custom_ast(auxil, $0s, $0e);
                }
 
-# After dice faces, kh/kl select dice (4d6kh3); they are array suffixes only elsewhere.
-dice_faces <- e:primary &(sp ("kh" / "kl")) { $$ = e; }
-            / e:postfix { $$ = e; }
+dice_operand <- e:integer_number { $$ = e; }
+              / '(' sp e:assignment sp ')' sp { $$ = e; }
 
-dice_operand_start <- [0-9.(+\-] / "＋" / "－"
+dice_modifiers <- h:dice_pick t:dice_clamp { $$ = ds_vm_chain(h, t); }
+                / e:dice_pick { $$ = e; }
+                / e:dice_clamp { $$ = e; }
+                / { $$ = NULL; }
 
-dice_modifiers <- h:dice_modifier t:dice_modifiers { $$ = ds_vm_chain(h, t); }
-                 / { $$ = NULL; }
+# Advantage and disadvantage replace the dice count, so XdY does not take them.
+dice_modifiers_single <- h:dice_pair t:dice_clamp { $$ = ds_vm_chain(h, t); }
+                       / e:dice_pair { $$ = e; }
+                       / e:dice_modifiers { $$ = e; }
 
-dice_modifier <- ("kl" / [qQ]) sp v:modifier_value { $$ = ds_vm_modifier(auxil, DS_VM_KEEP_LOW, v, $0s, $0e); }
-               / ("kl" / [qQ]) { $$ = ds_vm_modifier(auxil, DS_VM_KEEP_LOW, NULL, $0s, $0e); }
-               / ("kh" / [kK]) sp v:modifier_value { $$ = ds_vm_modifier(auxil, DS_VM_KEEP_HIGH, v, $0s, $0e); }
-               / ("kh" / [kK]) { $$ = ds_vm_modifier(auxil, DS_VM_KEEP_HIGH, NULL, $0s, $0e); }
-               / "dh" sp v:modifier_value { $$ = ds_vm_modifier(auxil, DS_VM_DROP_HIGH, v, $0s, $0e); }
-               / "dl" sp v:modifier_value { $$ = ds_vm_modifier(auxil, DS_VM_DROP_LOW, v, $0s, $0e); }
-               / "dh" { $$ = ds_vm_modifier(auxil, DS_VM_DROP_HIGH, NULL, $0s, $0e); }
-               / "dl" { $$ = ds_vm_modifier(auxil, DS_VM_DROP_LOW, NULL, $0s, $0e); }
-               / "min" sp v:modifier_value { $$ = ds_vm_modifier(auxil, DS_VM_MIN, v, $0s, $0e); }
-               / "max" sp v:modifier_value { $$ = ds_vm_modifier(auxil, DS_VM_MAX, v, $0s, $0e); }
-               / ("优势" / "優勢") { $$ = ds_vm_modifier(auxil, DS_VM_ADVANTAGE, NULL, $0s, $0e); }
-               / ("劣势" / "劣勢") { $$ = ds_vm_modifier(auxil, DS_VM_DISADVANTAGE, NULL, $0s, $0e); }
+dice_pick <- ("kl" / [qQ]) v:dice_operand { $$ = ds_vm_modifier(auxil, DS_VM_KEEP_LOW, v, $0s, $0e); }
+           / ("kl" / [qQ]) { $$ = ds_vm_modifier(auxil, DS_VM_KEEP_LOW, NULL, $0s, $0e); }
+           / ("kh" / [kK]) v:dice_operand { $$ = ds_vm_modifier(auxil, DS_VM_KEEP_HIGH, v, $0s, $0e); }
+           / ("kh" / [kK]) { $$ = ds_vm_modifier(auxil, DS_VM_KEEP_HIGH, NULL, $0s, $0e); }
+           / "dh" v:dice_operand { $$ = ds_vm_modifier(auxil, DS_VM_DROP_HIGH, v, $0s, $0e); }
+           / "dh" { $$ = ds_vm_modifier(auxil, DS_VM_DROP_HIGH, NULL, $0s, $0e); }
+           / "dl" v:dice_operand { $$ = ds_vm_modifier(auxil, DS_VM_DROP_LOW, v, $0s, $0e); }
+           / "dl" { $$ = ds_vm_modifier(auxil, DS_VM_DROP_LOW, NULL, $0s, $0e); }
 
-modifier_value <- e:primary { $$ = e; }
+dice_clamp <- "min" v:dice_operand { $$ = ds_vm_modifier(auxil, DS_VM_MIN, v, $0s, $0e); }
+            / "max" v:dice_operand { $$ = ds_vm_modifier(auxil, DS_VM_MAX, v, $0s, $0e); }
 
-special_dice <- p:postfix_no_special sp [aA] sp a:postfix_no_special o:wod_options {
-                    $$ = ds_vm_ast(auxil, DS_AST_WOD, p, a, o, $0s, $0e);
-                }
-              / p:postfix_no_special sp [cC] sp c:postfix_no_special o:dc_options {
-                    $$ = ds_vm_ast(auxil, DS_AST_DOUBLE_CROSS, p, c, o, $0s, $0e);
-                }
-              / [bB] n:number special_dice_boundary { $$ = ds_vm_ast(auxil, DS_AST_COC_BONUS, n, NULL, NULL, $0s, $0e); }
-              / [pP] n:number special_dice_boundary { $$ = ds_vm_ast(auxil, DS_AST_COC_PENALTY, n, NULL, NULL, $0s, $0e); }
+dice_pair <- ("优势" / "優勢") { $$ = ds_vm_modifier(auxil, DS_VM_ADVANTAGE, NULL, $0s, $0e); }
+           / ("劣势" / "劣勢") { $$ = ds_vm_modifier(auxil, DS_VM_DISADVANTAGE, NULL, $0s, $0e); }
+
+special_dice <- [bB] n:dice_operand special_dice_boundary { $$ = ds_vm_ast(auxil, DS_AST_COC_BONUS, n, NULL, NULL, $0s, $0e); }
+              / [pP] n:dice_operand special_dice_boundary { $$ = ds_vm_ast(auxil, DS_AST_COC_PENALTY, n, NULL, NULL, $0s, $0e); }
               / [bB] special_dice_boundary { $$ = ds_vm_ast(auxil, DS_AST_COC_BONUS, NULL, NULL, NULL, $0s, $0e); }
               / [pP] special_dice_boundary { $$ = ds_vm_ast(auxil, DS_AST_COC_PENALTY, NULL, NULL, NULL, $0s, $0e); }
+              / p:dice_operand [aA] a:dice_operand o:wod_options {
+                    $$ = ds_vm_ast(auxil, DS_AST_WOD, p, a, o, $0s, $0e);
+                }
+              / [aA] a:dice_operand o:wod_options boundary {
+                    $$ = ds_vm_ast(auxil, DS_AST_WOD, NULL, a, o, $0s, $0e);
+                }
+              / p:dice_operand [cC] c:dice_operand o:dc_options {
+                    $$ = ds_vm_ast(auxil, DS_AST_DOUBLE_CROSS, p, c, o, $0s, $0e);
+                }
               / [fF] special_dice_boundary { $$ = ds_vm_ast(auxil, DS_AST_FATE, NULL, NULL, NULL, $0s, $0e); }
 
 special_dice_boundary <- boundary !('[' / '.' / '(')
 
 wod_options <- h:wod_option t:wod_options { $$ = ds_vm_chain(h, t); }
              / { $$ = NULL; }
-wod_option <- [mM] sp v:postfix_no_special {
+wod_option <- [mM] v:dice_operand {
                   $$ = ds_vm_ast(auxil, DS_AST_WOD_OPTION, v, NULL, NULL, $0s, $0e); if ($$) $$->auxiliary = 1;
               }
-            / [kK] sp v:postfix_no_special {
+            / [kK] v:dice_operand {
                   $$ = ds_vm_ast(auxil, DS_AST_WOD_OPTION, v, NULL, NULL, $0s, $0e); if ($$) $$->auxiliary = 2;
               }
-            / [qQ] sp v:postfix_no_special {
+            / [qQ] v:dice_operand {
                   $$ = ds_vm_ast(auxil, DS_AST_WOD_OPTION, v, NULL, NULL, $0s, $0e); if ($$) $$->auxiliary = 3;
               }
 
 dc_options <- h:dc_option t:dc_options { $$ = ds_vm_chain(h, t); }
             / { $$ = NULL; }
-dc_option <- [mM] sp v:postfix_no_special {
+dc_option <- [mM] v:dice_operand {
                  $$ = ds_vm_ast(auxil, DS_AST_DC_OPTION, v, NULL, NULL, $0s, $0e); if ($$) $$->auxiliary = 1;
              }
 
-postfix <- b:primary s:suffixes {
+postfix <- b:array_literal k:array_pick s:suffixes {
+               $$ = ds_vm_ast(auxil, DS_AST_POSTFIX, b, ds_vm_chain(k, s), NULL, $0s, $0e);
+           }
+         / b:primary s:suffixes {
                $$ = s ? ds_vm_ast(auxil, DS_AST_POSTFIX, b, s, NULL, $0s, $0e) : b;
            }
-
-postfix_no_special <- b:primary s:suffixes {
-                          $$ = s ? ds_vm_ast(auxil, DS_AST_POSTFIX, b, s, NULL, $0s, $0e) : b;
-                      }
 
 raw_primary <- b:raw_base s:suffixes {
                    $$ = s ? ds_vm_ast(auxil, DS_AST_POSTFIX, b, s, NULL, $0s, $0e) : b;
@@ -365,10 +383,12 @@ suffix <- s:slice_suffix { $$ = s; }
         / '.' sp n:identifier_node { $$ = ds_vm_ast(auxil, DS_AST_ATTR, n, NULL, NULL, $0s, $0e); }
         / '(' sp ')' { $$ = ds_vm_ast(auxil, DS_AST_CALL, NULL, NULL, NULL, $0s, $0e); }
         / '(' sp a:argument_list sp ')' { $$ = ds_vm_ast(auxil, DS_AST_CALL, a, NULL, NULL, $0s, $0e); }
-        / "kh" n:number { $$ = ds_vm_ast(auxil, DS_AST_ARRAY_KH, n, NULL, NULL, $0s, $0e); }
-        / "kh" boundary { $$ = ds_vm_ast(auxil, DS_AST_ARRAY_KH, NULL, NULL, NULL, $0s, $0e); }
-        / "kl" n:number { $$ = ds_vm_ast(auxil, DS_AST_ARRAY_KL, n, NULL, NULL, $0s, $0e); }
-        / "kl" boundary { $$ = ds_vm_ast(auxil, DS_AST_ARRAY_KL, NULL, NULL, NULL, $0s, $0e); }
+
+# [1,2,3]kh2: only a literal array takes these.
+array_pick <- sp "kh" n:integer_number { $$ = ds_vm_ast(auxil, DS_AST_ARRAY_KH, n, NULL, NULL, $0s, $0e); }
+            / sp "kh" { $$ = ds_vm_ast(auxil, DS_AST_ARRAY_KH, NULL, NULL, NULL, $0s, $0e); }
+            / sp "kl" n:integer_number { $$ = ds_vm_ast(auxil, DS_AST_ARRAY_KL, n, NULL, NULL, $0s, $0e); }
+            / sp "kl" { $$ = ds_vm_ast(auxil, DS_AST_ARRAY_KL, NULL, NULL, NULL, $0s, $0e); }
 
 slice_suffix <- '[' sp a:maybe_expression sp ':' sp b:maybe_expression sp ':' sp c:maybe_expression sp ']' {
                     $$ = ds_vm_ast(auxil, DS_AST_SLICE, a, b, c, $0s, $0e);
@@ -453,11 +473,12 @@ keyword_func <- "func" boundary
 keyword_return <- "return" boundary
 keyword_break <- "break" boundary
 keyword_continue <- "continue" boundary
-boundary <- !ident_continue
-ident_start <- [A-Za-z_$] / [^\x00-\x7f]
-ident_continue <- [A-Za-z0-9_$:] / [^\x00-\x7f]
-ident_continue_no_colon <- [A-Za-z0-9_$] / [^\x00-\x7f]
+boundary <- !ident_continue_no_colon
+# Punctuation and symbols end a name, so "1d6+d，原因" stops before the comma.
+ident_start <- [A-Za-z_$] / [^\x00-\x7f\u00d7\u00f7\u2000-\u200b\u200e-\u2bff\u3000-\u3004\u3008-\u3020\uff00-\uff20\uff3b-\uff40\uff5b-\uff65🀀-🫿]
+ident_continue <- [A-Za-z0-9_$:] / [^\x00-\x7f\u00d7\u00f7\u2000-\u200b\u200e-\u2bff\u3000-\u3004\u3008-\u300f\u3012-\u3020\uff00-\uff07\uff0a-\uff0f\uff1a-\uff20\uff3b-\uff3e\uff40\uff5b-\uff65🀀-🫿]
+ident_continue_no_colon <- [A-Za-z0-9_$] / [^\x00-\x7f\u00d7\u00f7\u2000-\u200b\u200e-\u2bff\u3000-\u3004\u3008-\u300f\u3012-\u3020\uff00-\uff07\uff0a-\uff0f\uff1a-\uff20\uff3b-\uff3e\uff40\uff5b-\uff65🀀-🫿]
 
-sp <- ([ \t\r\n] / line_comment)*
-sp1 <- ([ \t\r\n] / line_comment)+
+sp <- [ \t\r\n]*
+sp1 <- [ \t\r\n]+
 line_comment <- "//" !(sp "#EnableDice") (!'\n' .)* ('\n' / !.)

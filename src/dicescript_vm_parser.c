@@ -2124,8 +2124,38 @@ static void pcc_action_st_name_1(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in,
 static void pcc_action_statements_0(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
-#define h (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
-#define t (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 1))
+#define t (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
+#define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
+#define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
+#define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
+    pcc_action_out = t;
+#undef pcc_capture__0e
+#undef pcc_capture__0s
+#undef pcc_capture__0
+#undef t
+#undef pcc_action_out
+#undef auxil
+}
+
+static void pcc_action_statements_1(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+#define auxil pcc_ref_auxil_(pcc_ctx)
+#define pcc_action_out (*pcc_out)
+#define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
+#define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
+#define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
+    pcc_action_out = NULL;
+#undef pcc_capture__0e
+#undef pcc_capture__0s
+#undef pcc_capture__0
+#undef pcc_action_out
+#undef auxil
+}
+
+static void pcc_action_statements_2(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+#define auxil pcc_ref_auxil_(pcc_ctx)
+#define pcc_action_out (*pcc_out)
+#define h (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 1))
+#define t (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
 #define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
 #define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
 #define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
@@ -2139,10 +2169,10 @@ static void pcc_action_statements_0(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_
 #undef auxil
 }
 
-static void pcc_action_statements_1(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+static void pcc_action_statements_3(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
-#define h (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
+#define h (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 1))
 #define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
 #define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
 #define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
@@ -2155,12 +2185,12 @@ static void pcc_action_statements_1(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_
 #undef auxil
 }
 
-static void pcc_action_statements_2(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+static void pcc_action_statements_4(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
-#define h (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
+#define h (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 1))
 #define s (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 2))
-#define t (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 1))
+#define t (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
 #define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
 #define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
 #define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
@@ -2175,10 +2205,10 @@ static void pcc_action_statements_2(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_
 #undef auxil
 }
 
-static void pcc_action_statements_3(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+static void pcc_action_statements_5(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
-#define h (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
+#define h (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 1))
 #define s (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 2))
 #define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
 #define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
@@ -2193,10 +2223,10 @@ static void pcc_action_statements_3(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_
 #undef auxil
 }
 
-static void pcc_action_statements_4(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+static void pcc_action_statements_6(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
-#define h (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
+#define h (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 1))
 #define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
 #define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
 #define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
@@ -2209,10 +2239,10 @@ static void pcc_action_statements_4(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_
 #undef auxil
 }
 
-static void pcc_action_statements_5(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+static void pcc_action_statements_7(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
-#define t (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 1))
+#define t (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
 #define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
 #define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
 #define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
@@ -2225,7 +2255,7 @@ static void pcc_action_statements_5(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_
 #undef auxil
 }
 
-static void pcc_action_statements_6(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+static void pcc_action_statements_8(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
 #define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
@@ -2254,20 +2284,6 @@ static void pcc_action_statement_separator_0(dsfull_context_t *pcc_ctx, pcc_thun
 }
 
 static void pcc_action_statement_separator_1(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
-#define auxil pcc_ref_auxil_(pcc_ctx)
-#define pcc_action_out (*pcc_out)
-#define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
-#define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
-#define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
-    pcc_action_out = NULL;
-#undef pcc_capture__0e
-#undef pcc_capture__0s
-#undef pcc_capture__0
-#undef pcc_action_out
-#undef auxil
-}
-
-static void pcc_action_statement_separator_2(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
 #define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
@@ -2699,6 +2715,38 @@ static void pcc_action_assignment_2(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
 #define e (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 2))
+#define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
+#define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
+#define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
+    pcc_action_out = e;
+#undef pcc_capture__0e
+#undef pcc_capture__0s
+#undef pcc_capture__0
+#undef e
+#undef pcc_action_out
+#undef auxil
+}
+
+static void pcc_action_assignment_target_0(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+#define auxil pcc_ref_auxil_(pcc_ctx)
+#define pcc_action_out (*pcc_out)
+#define e (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
+#define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
+#define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
+#define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
+    pcc_action_out = ds_vm_ast(auxil, DS_AST_RAW, e, NULL, NULL, pcc_capture__0s, pcc_capture__0e);
+#undef pcc_capture__0e
+#undef pcc_capture__0s
+#undef pcc_capture__0
+#undef e
+#undef pcc_action_out
+#undef auxil
+}
+
+static void pcc_action_assignment_target_1(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+#define auxil pcc_ref_auxil_(pcc_ctx)
+#define pcc_action_out (*pcc_out)
+#define e (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
 #define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
 #define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
 #define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
@@ -3364,9 +3412,57 @@ static void pcc_action_dice_0(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pc
 static void pcc_action_dice_1(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
-#define l (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 1))
-#define r (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 2))
-#define m (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 3))
+#define e (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
+#define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
+#define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
+#define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
+    pcc_action_out = e;
+#undef pcc_capture__0e
+#undef pcc_capture__0s
+#undef pcc_capture__0
+#undef e
+#undef pcc_action_out
+#undef auxil
+}
+
+static void pcc_action_dice_2(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+#define auxil pcc_ref_auxil_(pcc_ctx)
+#define pcc_action_out (*pcc_out)
+#define e (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
+#define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
+#define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
+#define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
+    pcc_action_out = e;
+#undef pcc_capture__0e
+#undef pcc_capture__0s
+#undef pcc_capture__0
+#undef e
+#undef pcc_action_out
+#undef auxil
+}
+
+static void pcc_action_dice_3(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+#define auxil pcc_ref_auxil_(pcc_ctx)
+#define pcc_action_out (*pcc_out)
+#define e (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
+#define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
+#define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
+#define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
+    pcc_action_out = e;
+#undef pcc_capture__0e
+#undef pcc_capture__0s
+#undef pcc_capture__0
+#undef e
+#undef pcc_action_out
+#undef auxil
+}
+
+static void pcc_action_dice_roll_0(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+#define auxil pcc_ref_auxil_(pcc_ctx)
+#define pcc_action_out (*pcc_out)
+#define l (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
+#define r (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 1))
+#define m (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 2))
 #define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
 #define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
 #define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
@@ -3381,11 +3477,31 @@ static void pcc_action_dice_1(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pc
 #undef auxil
 }
 
-static void pcc_action_dice_2(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+static void pcc_action_dice_roll_1(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
-#define r (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 2))
-#define m (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 3))
+#define l (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
+#define r (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 1))
+#define m (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 2))
+#define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
+#define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
+#define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
+    pcc_action_out = ds_vm_ast(auxil, DS_AST_DICE, l, r, m, pcc_capture__0s, pcc_capture__0e);
+#undef pcc_capture__0e
+#undef pcc_capture__0s
+#undef pcc_capture__0
+#undef m
+#undef r
+#undef l
+#undef pcc_action_out
+#undef auxil
+}
+
+static void pcc_action_dice_roll_2(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+#define auxil pcc_ref_auxil_(pcc_ctx)
+#define pcc_action_out (*pcc_out)
+#define r (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 1))
+#define m (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 2))
 #define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
 #define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
 #define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
@@ -3399,11 +3515,11 @@ static void pcc_action_dice_2(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pc
 #undef auxil
 }
 
-static void pcc_action_dice_3(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+static void pcc_action_dice_roll_3(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
-#define l (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 1))
-#define m (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 3))
+#define l (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
+#define m (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 2))
 #define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
 #define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
 #define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
@@ -3417,10 +3533,10 @@ static void pcc_action_dice_3(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pc
 #undef auxil
 }
 
-static void pcc_action_dice_4(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+static void pcc_action_dice_roll_4(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
-#define m (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 3))
+#define m (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 2))
 #define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
 #define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
 #define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
@@ -3429,38 +3545,6 @@ static void pcc_action_dice_4(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pc
 #undef pcc_capture__0s
 #undef pcc_capture__0
 #undef m
-#undef pcc_action_out
-#undef auxil
-}
-
-static void pcc_action_dice_5(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
-#define auxil pcc_ref_auxil_(pcc_ctx)
-#define pcc_action_out (*pcc_out)
-#define e (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
-#define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
-#define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
-#define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
-    pcc_action_out = e;
-#undef pcc_capture__0e
-#undef pcc_capture__0s
-#undef pcc_capture__0
-#undef e
-#undef pcc_action_out
-#undef auxil
-}
-
-static void pcc_action_dice_6(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
-#define auxil pcc_ref_auxil_(pcc_ctx)
-#define pcc_action_out (*pcc_out)
-#define e (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
-#define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
-#define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
-#define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
-    pcc_action_out = e;
-#undef pcc_capture__0e
-#undef pcc_capture__0s
-#undef pcc_capture__0
-#undef e
 #undef pcc_action_out
 #undef auxil
 }
@@ -3479,7 +3563,7 @@ static void pcc_action_custom_dice_0(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc
 #undef auxil
 }
 
-static void pcc_action_dice_faces_0(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+static void pcc_action_dice_operand_0(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
 #define e (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
@@ -3495,7 +3579,7 @@ static void pcc_action_dice_faces_0(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_
 #undef auxil
 }
 
-static void pcc_action_dice_faces_1(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+static void pcc_action_dice_operand_1(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
 #define e (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
@@ -3532,6 +3616,38 @@ static void pcc_action_dice_modifiers_0(dsfull_context_t *pcc_ctx, pcc_thunk_t *
 static void pcc_action_dice_modifiers_1(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
+#define e (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 2))
+#define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
+#define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
+#define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
+    pcc_action_out = e;
+#undef pcc_capture__0e
+#undef pcc_capture__0s
+#undef pcc_capture__0
+#undef e
+#undef pcc_action_out
+#undef auxil
+}
+
+static void pcc_action_dice_modifiers_2(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+#define auxil pcc_ref_auxil_(pcc_ctx)
+#define pcc_action_out (*pcc_out)
+#define e (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 2))
+#define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
+#define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
+#define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
+    pcc_action_out = e;
+#undef pcc_capture__0e
+#undef pcc_capture__0s
+#undef pcc_capture__0
+#undef e
+#undef pcc_action_out
+#undef auxil
+}
+
+static void pcc_action_dice_modifiers_3(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+#define auxil pcc_ref_auxil_(pcc_ctx)
+#define pcc_action_out (*pcc_out)
 #define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
 #define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
 #define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
@@ -3543,7 +3659,57 @@ static void pcc_action_dice_modifiers_1(dsfull_context_t *pcc_ctx, pcc_thunk_t *
 #undef auxil
 }
 
-static void pcc_action_dice_modifier_0(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+static void pcc_action_dice_modifiers_single_0(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+#define auxil pcc_ref_auxil_(pcc_ctx)
+#define pcc_action_out (*pcc_out)
+#define h (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
+#define t (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 1))
+#define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
+#define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
+#define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
+    pcc_action_out = ds_vm_chain(h, t);
+#undef pcc_capture__0e
+#undef pcc_capture__0s
+#undef pcc_capture__0
+#undef t
+#undef h
+#undef pcc_action_out
+#undef auxil
+}
+
+static void pcc_action_dice_modifiers_single_1(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+#define auxil pcc_ref_auxil_(pcc_ctx)
+#define pcc_action_out (*pcc_out)
+#define e (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 2))
+#define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
+#define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
+#define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
+    pcc_action_out = e;
+#undef pcc_capture__0e
+#undef pcc_capture__0s
+#undef pcc_capture__0
+#undef e
+#undef pcc_action_out
+#undef auxil
+}
+
+static void pcc_action_dice_modifiers_single_2(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+#define auxil pcc_ref_auxil_(pcc_ctx)
+#define pcc_action_out (*pcc_out)
+#define e (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 2))
+#define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
+#define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
+#define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
+    pcc_action_out = e;
+#undef pcc_capture__0e
+#undef pcc_capture__0s
+#undef pcc_capture__0
+#undef e
+#undef pcc_action_out
+#undef auxil
+}
+
+static void pcc_action_dice_pick_0(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
 #define v (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
@@ -3559,7 +3725,7 @@ static void pcc_action_dice_modifier_0(dsfull_context_t *pcc_ctx, pcc_thunk_t *p
 #undef auxil
 }
 
-static void pcc_action_dice_modifier_1(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+static void pcc_action_dice_pick_1(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
 #define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
@@ -3573,7 +3739,7 @@ static void pcc_action_dice_modifier_1(dsfull_context_t *pcc_ctx, pcc_thunk_t *p
 #undef auxil
 }
 
-static void pcc_action_dice_modifier_2(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+static void pcc_action_dice_pick_2(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
 #define v (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
@@ -3589,7 +3755,7 @@ static void pcc_action_dice_modifier_2(dsfull_context_t *pcc_ctx, pcc_thunk_t *p
 #undef auxil
 }
 
-static void pcc_action_dice_modifier_3(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+static void pcc_action_dice_pick_3(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
 #define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
@@ -3603,7 +3769,7 @@ static void pcc_action_dice_modifier_3(dsfull_context_t *pcc_ctx, pcc_thunk_t *p
 #undef auxil
 }
 
-static void pcc_action_dice_modifier_4(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+static void pcc_action_dice_pick_4(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
 #define v (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
@@ -3619,7 +3785,21 @@ static void pcc_action_dice_modifier_4(dsfull_context_t *pcc_ctx, pcc_thunk_t *p
 #undef auxil
 }
 
-static void pcc_action_dice_modifier_5(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+static void pcc_action_dice_pick_5(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+#define auxil pcc_ref_auxil_(pcc_ctx)
+#define pcc_action_out (*pcc_out)
+#define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
+#define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
+#define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
+    pcc_action_out = ds_vm_modifier(auxil, DS_VM_DROP_HIGH, NULL, pcc_capture__0s, pcc_capture__0e);
+#undef pcc_capture__0e
+#undef pcc_capture__0s
+#undef pcc_capture__0
+#undef pcc_action_out
+#undef auxil
+}
+
+static void pcc_action_dice_pick_6(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
 #define v (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
@@ -3635,21 +3815,7 @@ static void pcc_action_dice_modifier_5(dsfull_context_t *pcc_ctx, pcc_thunk_t *p
 #undef auxil
 }
 
-static void pcc_action_dice_modifier_6(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
-#define auxil pcc_ref_auxil_(pcc_ctx)
-#define pcc_action_out (*pcc_out)
-#define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
-#define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
-#define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
-    pcc_action_out = ds_vm_modifier(auxil, DS_VM_DROP_HIGH, NULL, pcc_capture__0s, pcc_capture__0e);
-#undef pcc_capture__0e
-#undef pcc_capture__0s
-#undef pcc_capture__0
-#undef pcc_action_out
-#undef auxil
-}
-
-static void pcc_action_dice_modifier_7(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+static void pcc_action_dice_pick_7(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
 #define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
@@ -3663,7 +3829,7 @@ static void pcc_action_dice_modifier_7(dsfull_context_t *pcc_ctx, pcc_thunk_t *p
 #undef auxil
 }
 
-static void pcc_action_dice_modifier_8(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+static void pcc_action_dice_clamp_0(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
 #define v (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
@@ -3679,7 +3845,7 @@ static void pcc_action_dice_modifier_8(dsfull_context_t *pcc_ctx, pcc_thunk_t *p
 #undef auxil
 }
 
-static void pcc_action_dice_modifier_9(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+static void pcc_action_dice_clamp_1(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
 #define v (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
@@ -3695,7 +3861,7 @@ static void pcc_action_dice_modifier_9(dsfull_context_t *pcc_ctx, pcc_thunk_t *p
 #undef auxil
 }
 
-static void pcc_action_dice_modifier_10(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+static void pcc_action_dice_pair_0(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
 #define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
@@ -3709,7 +3875,7 @@ static void pcc_action_dice_modifier_10(dsfull_context_t *pcc_ctx, pcc_thunk_t *
 #undef auxil
 }
 
-static void pcc_action_dice_modifier_11(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+static void pcc_action_dice_pair_1(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
 #define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
@@ -3723,28 +3889,72 @@ static void pcc_action_dice_modifier_11(dsfull_context_t *pcc_ctx, pcc_thunk_t *
 #undef auxil
 }
 
-static void pcc_action_modifier_value_0(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+static void pcc_action_special_dice_0(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
-#define e (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
+#define n (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
 #define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
 #define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
 #define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
-    pcc_action_out = e;
+    pcc_action_out = ds_vm_ast(auxil, DS_AST_COC_BONUS, n, NULL, NULL, pcc_capture__0s, pcc_capture__0e);
 #undef pcc_capture__0e
 #undef pcc_capture__0s
 #undef pcc_capture__0
-#undef e
+#undef n
 #undef pcc_action_out
 #undef auxil
 }
 
-static void pcc_action_special_dice_0(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+static void pcc_action_special_dice_1(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
-#define p (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
-#define a (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 1))
-#define o (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 2))
+#define n (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
+#define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
+#define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
+#define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
+    pcc_action_out = ds_vm_ast(auxil, DS_AST_COC_PENALTY, n, NULL, NULL, pcc_capture__0s, pcc_capture__0e);
+#undef pcc_capture__0e
+#undef pcc_capture__0s
+#undef pcc_capture__0
+#undef n
+#undef pcc_action_out
+#undef auxil
+}
+
+static void pcc_action_special_dice_2(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+#define auxil pcc_ref_auxil_(pcc_ctx)
+#define pcc_action_out (*pcc_out)
+#define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
+#define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
+#define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
+    pcc_action_out = ds_vm_ast(auxil, DS_AST_COC_BONUS, NULL, NULL, NULL, pcc_capture__0s, pcc_capture__0e);
+#undef pcc_capture__0e
+#undef pcc_capture__0s
+#undef pcc_capture__0
+#undef pcc_action_out
+#undef auxil
+}
+
+static void pcc_action_special_dice_3(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+#define auxil pcc_ref_auxil_(pcc_ctx)
+#define pcc_action_out (*pcc_out)
+#define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
+#define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
+#define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
+    pcc_action_out = ds_vm_ast(auxil, DS_AST_COC_PENALTY, NULL, NULL, NULL, pcc_capture__0s, pcc_capture__0e);
+#undef pcc_capture__0e
+#undef pcc_capture__0s
+#undef pcc_capture__0
+#undef pcc_action_out
+#undef auxil
+}
+
+static void pcc_action_special_dice_4(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+#define auxil pcc_ref_auxil_(pcc_ctx)
+#define pcc_action_out (*pcc_out)
+#define p (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 1))
+#define a (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 2))
+#define o (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 3))
 #define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
 #define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
 #define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
@@ -3759,12 +3969,30 @@ static void pcc_action_special_dice_0(dsfull_context_t *pcc_ctx, pcc_thunk_t *pc
 #undef auxil
 }
 
-static void pcc_action_special_dice_1(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+static void pcc_action_special_dice_5(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
-#define p (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
-#define c (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 3))
-#define o (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 2))
+#define a (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 2))
+#define o (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 3))
+#define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
+#define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
+#define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
+    pcc_action_out = ds_vm_ast(auxil, DS_AST_WOD, NULL, a, o, pcc_capture__0s, pcc_capture__0e);
+#undef pcc_capture__0e
+#undef pcc_capture__0s
+#undef pcc_capture__0
+#undef o
+#undef a
+#undef pcc_action_out
+#undef auxil
+}
+
+static void pcc_action_special_dice_6(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+#define auxil pcc_ref_auxil_(pcc_ctx)
+#define pcc_action_out (*pcc_out)
+#define p (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 1))
+#define c (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 4))
+#define o (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 3))
 #define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
 #define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
 #define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
@@ -3779,67 +4007,7 @@ static void pcc_action_special_dice_1(dsfull_context_t *pcc_ctx, pcc_thunk_t *pc
 #undef auxil
 }
 
-static void pcc_action_special_dice_2(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
-#define auxil pcc_ref_auxil_(pcc_ctx)
-#define pcc_action_out (*pcc_out)
-#define n (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 4))
-#define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
-#define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
-#define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
-    pcc_action_out = ds_vm_ast(auxil, DS_AST_COC_BONUS, n, NULL, NULL, pcc_capture__0s, pcc_capture__0e);
-#undef pcc_capture__0e
-#undef pcc_capture__0s
-#undef pcc_capture__0
-#undef n
-#undef pcc_action_out
-#undef auxil
-}
-
-static void pcc_action_special_dice_3(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
-#define auxil pcc_ref_auxil_(pcc_ctx)
-#define pcc_action_out (*pcc_out)
-#define n (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 4))
-#define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
-#define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
-#define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
-    pcc_action_out = ds_vm_ast(auxil, DS_AST_COC_PENALTY, n, NULL, NULL, pcc_capture__0s, pcc_capture__0e);
-#undef pcc_capture__0e
-#undef pcc_capture__0s
-#undef pcc_capture__0
-#undef n
-#undef pcc_action_out
-#undef auxil
-}
-
-static void pcc_action_special_dice_4(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
-#define auxil pcc_ref_auxil_(pcc_ctx)
-#define pcc_action_out (*pcc_out)
-#define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
-#define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
-#define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
-    pcc_action_out = ds_vm_ast(auxil, DS_AST_COC_BONUS, NULL, NULL, NULL, pcc_capture__0s, pcc_capture__0e);
-#undef pcc_capture__0e
-#undef pcc_capture__0s
-#undef pcc_capture__0
-#undef pcc_action_out
-#undef auxil
-}
-
-static void pcc_action_special_dice_5(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
-#define auxil pcc_ref_auxil_(pcc_ctx)
-#define pcc_action_out (*pcc_out)
-#define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
-#define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
-#define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
-    pcc_action_out = ds_vm_ast(auxil, DS_AST_COC_PENALTY, NULL, NULL, NULL, pcc_capture__0s, pcc_capture__0e);
-#undef pcc_capture__0e
-#undef pcc_capture__0s
-#undef pcc_capture__0
-#undef pcc_action_out
-#undef auxil
-}
-
-static void pcc_action_special_dice_6(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+static void pcc_action_special_dice_7(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
 #define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
@@ -3985,25 +4153,27 @@ static void pcc_action_postfix_0(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in,
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
 #define b (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
-#define s (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 1))
+#define k (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 1))
+#define s (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 2))
 #define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
 #define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
 #define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
-    pcc_action_out = s ? ds_vm_ast(auxil, DS_AST_POSTFIX, b, s, NULL, pcc_capture__0s, pcc_capture__0e) : b;
+    pcc_action_out = ds_vm_ast(auxil, DS_AST_POSTFIX, b, ds_vm_chain(k, s), NULL, pcc_capture__0s, pcc_capture__0e);
 #undef pcc_capture__0e
 #undef pcc_capture__0s
 #undef pcc_capture__0
 #undef s
+#undef k
 #undef b
 #undef pcc_action_out
 #undef auxil
 }
 
-static void pcc_action_postfix_no_special_0(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+static void pcc_action_postfix_1(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
 #define b (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
-#define s (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 1))
+#define s (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 2))
 #define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
 #define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
 #define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
@@ -4177,10 +4347,10 @@ static void pcc_action_suffix_4(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, 
 #undef auxil
 }
 
-static void pcc_action_suffix_5(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+static void pcc_action_array_pick_0(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
-#define n (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 2))
+#define n (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
 #define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
 #define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
 #define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
@@ -4193,7 +4363,7 @@ static void pcc_action_suffix_5(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, 
 #undef auxil
 }
 
-static void pcc_action_suffix_6(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+static void pcc_action_array_pick_1(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
 #define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
@@ -4207,10 +4377,10 @@ static void pcc_action_suffix_6(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, 
 #undef auxil
 }
 
-static void pcc_action_suffix_7(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+static void pcc_action_array_pick_2(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
-#define n (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 2))
+#define n (*pcc_ref_leaf_variable_(pcc_ctx, pcc_in, 0))
 #define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
 #define pcc_capture__0s pcc_ref_leaf_capture_0s_(pcc_ctx, pcc_in)
 #define pcc_capture__0e pcc_ref_leaf_capture_0e_(pcc_ctx, pcc_in)
@@ -4223,7 +4393,7 @@ static void pcc_action_suffix_7(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, 
 #undef auxil
 }
 
-static void pcc_action_suffix_8(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
+static void pcc_action_array_pick_3(dsfull_context_t *pcc_ctx, pcc_thunk_t *pcc_in, pcc_value_t *pcc_out) {
 #define auxil pcc_ref_auxil_(pcc_ctx)
 #define pcc_action_out (*pcc_out)
 #define pcc_capture__0 pcc_ref_leaf_capture_0_(pcc_ctx, pcc_in)
@@ -4912,6 +5082,7 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_parameter_list(pcc_context_t *ctx);
 static pcc_thunk_chunk_t *pcc_evaluate_rule_identifier_list(pcc_context_t *ctx);
 static pcc_thunk_chunk_t *pcc_evaluate_rule_return_statement(pcc_context_t *ctx);
 static pcc_thunk_chunk_t *pcc_evaluate_rule_assignment(pcc_context_t *ctx);
+static pcc_thunk_chunk_t *pcc_evaluate_rule_assignment_target(pcc_context_t *ctx);
 static pcc_thunk_chunk_t *pcc_evaluate_rule_ternary(pcc_context_t *ctx);
 static pcc_thunk_chunk_t *pcc_evaluate_rule_ternary_case(pcc_context_t *ctx);
 static pcc_thunk_chunk_t *pcc_evaluate_rule_ternary_cases(pcc_context_t *ctx);
@@ -4926,12 +5097,14 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_null_coalescing(pcc_context_t *ctx);
 static pcc_thunk_chunk_t *pcc_evaluate_rule_power(pcc_context_t *ctx);
 static pcc_thunk_chunk_t *pcc_evaluate_rule_unary(pcc_context_t *ctx);
 static pcc_thunk_chunk_t *pcc_evaluate_rule_dice(pcc_context_t *ctx);
+static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_roll(pcc_context_t *ctx);
 static pcc_thunk_chunk_t *pcc_evaluate_rule_custom_dice(pcc_context_t *ctx);
-static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_faces(pcc_context_t *ctx);
-static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_operand_start(pcc_context_t *ctx);
+static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_operand(pcc_context_t *ctx);
 static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_modifiers(pcc_context_t *ctx);
-static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_modifier(pcc_context_t *ctx);
-static pcc_thunk_chunk_t *pcc_evaluate_rule_modifier_value(pcc_context_t *ctx);
+static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_modifiers_single(pcc_context_t *ctx);
+static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_pick(pcc_context_t *ctx);
+static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_clamp(pcc_context_t *ctx);
+static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_pair(pcc_context_t *ctx);
 static pcc_thunk_chunk_t *pcc_evaluate_rule_special_dice(pcc_context_t *ctx);
 static pcc_thunk_chunk_t *pcc_evaluate_rule_special_dice_boundary(pcc_context_t *ctx);
 static pcc_thunk_chunk_t *pcc_evaluate_rule_wod_options(pcc_context_t *ctx);
@@ -4939,11 +5112,11 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_wod_option(pcc_context_t *ctx);
 static pcc_thunk_chunk_t *pcc_evaluate_rule_dc_options(pcc_context_t *ctx);
 static pcc_thunk_chunk_t *pcc_evaluate_rule_dc_option(pcc_context_t *ctx);
 static pcc_thunk_chunk_t *pcc_evaluate_rule_postfix(pcc_context_t *ctx);
-static pcc_thunk_chunk_t *pcc_evaluate_rule_postfix_no_special(pcc_context_t *ctx);
 static pcc_thunk_chunk_t *pcc_evaluate_rule_raw_primary(pcc_context_t *ctx);
 static pcc_thunk_chunk_t *pcc_evaluate_rule_raw_base(pcc_context_t *ctx);
 static pcc_thunk_chunk_t *pcc_evaluate_rule_suffixes(pcc_context_t *ctx);
 static pcc_thunk_chunk_t *pcc_evaluate_rule_suffix(pcc_context_t *ctx);
+static pcc_thunk_chunk_t *pcc_evaluate_rule_array_pick(pcc_context_t *ctx);
 static pcc_thunk_chunk_t *pcc_evaluate_rule_slice_suffix(pcc_context_t *ctx);
 static pcc_thunk_chunk_t *pcc_evaluate_rule_maybe_expression(pcc_context_t *ctx);
 static pcc_thunk_chunk_t *pcc_evaluate_rule_argument_list(pcc_context_t *ctx);
@@ -6084,43 +6257,7 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_st_ident_start(pcc_context_t *ctx) {
     chunk->pos = ctx->cur;
     PCC_DEBUG(ctx->auxil, PCC_DBG_EVALUATE, "st_ident_start", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->buffer.n - chunk->pos);
     ctx->level++;
-    {
-        const size_t p = ctx->cur;
-        const size_t n = chunk->thunks.n;
-        {
-            int u;
-            const size_t n = pcc_get_char_as_utf32(ctx, &u);
-            if (n == 0) goto L0002;
-            if (!(
-                (u >= 0x000041 && u <= 0x00005a) ||
-                (u >= 0x000061 && u <= 0x00007a) ||
-                u == 0x00005f ||
-                u == 0x000024
-            )) goto L0002;
-            ctx->cur += n;
-        }
-        goto L0001;
-    L0002:;
-        ctx->cur = p;
-        pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
-        pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
-        {
-            int u;
-            const size_t n = pcc_get_char_as_utf32(ctx, &u);
-            if (n == 0) goto L0003;
-            if (
-                (u >= 0x000000 && u <= 0x00007f)
-            ) goto L0003;
-            ctx->cur += n;
-        }
-        goto L0001;
-    L0003:;
-        ctx->cur = p;
-        pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
-        pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
-        goto L0000;
-    L0001:;
-    }
+    if (!pcc_apply_rule(ctx, pcc_evaluate_rule_ident_start, &(chunk->thunks), NULL)) goto L0000;
     ctx->level--;
     PCC_DEBUG(ctx->auxil, PCC_DBG_MATCH, "st_ident_start", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->cur - chunk->pos);
     pcc_marker_variable_set_entry__copy(ctx->auxil, &(chunk->mvars), &(ctx->mvars.curr));
@@ -6142,13 +6279,12 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_statements(pcc_context_t *ctx) {
     {
         const size_t p = ctx->cur;
         const size_t n = chunk->thunks.n;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_statement_with_block, &(chunk->thunks), &(chunk->values.p[0]))) goto L0002;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_line_comment, &(chunk->thunks), NULL)) goto L0002;
         if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0002;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_statements, &(chunk->thunks), &(chunk->values.p[1]))) goto L0002;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_statements, &(chunk->thunks), &(chunk->values.p[0]))) goto L0002;
         {
             pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_statements_0, 3, 0);
             thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
-            thunk->data.leaf.values.p[1] = &(chunk->values.p[1]);
             thunk->data.leaf.capt0.range.start = chunk->pos;
             thunk->data.leaf.capt0.range.end = ctx->cur;
             pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
@@ -6160,10 +6296,9 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_statements(pcc_context_t *ctx) {
         ctx->cur = p;
         pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
         pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_statement_with_block, &(chunk->thunks), &(chunk->values.p[0]))) goto L0003;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_line_comment, &(chunk->thunks), NULL)) goto L0003;
         {
             pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_statements_1, 3, 0);
-            thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
             thunk->data.leaf.capt0.range.start = chunk->pos;
             thunk->data.leaf.capt0.range.end = ctx->cur;
             pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
@@ -6175,14 +6310,13 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_statements(pcc_context_t *ctx) {
         ctx->cur = p;
         pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
         pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_statement_simple, &(chunk->thunks), &(chunk->values.p[0]))) goto L0004;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_statement_separator, &(chunk->thunks), &(chunk->values.p[2]))) goto L0004;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_statements, &(chunk->thunks), &(chunk->values.p[1]))) goto L0004;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_statement_with_block, &(chunk->thunks), &(chunk->values.p[1]))) goto L0004;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0004;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_statements, &(chunk->thunks), &(chunk->values.p[0]))) goto L0004;
         {
             pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_statements_2, 3, 0);
-            thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
-            thunk->data.leaf.values.p[2] = &(chunk->values.p[2]);
             thunk->data.leaf.values.p[1] = &(chunk->values.p[1]);
+            thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
             thunk->data.leaf.capt0.range.start = chunk->pos;
             thunk->data.leaf.capt0.range.end = ctx->cur;
             pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
@@ -6194,12 +6328,10 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_statements(pcc_context_t *ctx) {
         ctx->cur = p;
         pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
         pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_statement_simple, &(chunk->thunks), &(chunk->values.p[0]))) goto L0005;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_statement_separator, &(chunk->thunks), &(chunk->values.p[2]))) goto L0005;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_statement_with_block, &(chunk->thunks), &(chunk->values.p[1]))) goto L0005;
         {
             pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_statements_3, 3, 0);
-            thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
-            thunk->data.leaf.values.p[2] = &(chunk->values.p[2]);
+            thunk->data.leaf.values.p[1] = &(chunk->values.p[1]);
             thunk->data.leaf.capt0.range.start = chunk->pos;
             thunk->data.leaf.capt0.range.end = ctx->cur;
             pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
@@ -6211,9 +6343,13 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_statements(pcc_context_t *ctx) {
         ctx->cur = p;
         pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
         pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_statement_simple, &(chunk->thunks), &(chunk->values.p[0]))) goto L0006;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_statement_simple, &(chunk->thunks), &(chunk->values.p[1]))) goto L0006;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_statement_separator, &(chunk->thunks), &(chunk->values.p[2]))) goto L0006;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_statements, &(chunk->thunks), &(chunk->values.p[0]))) goto L0006;
         {
             pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_statements_4, 3, 0);
+            thunk->data.leaf.values.p[1] = &(chunk->values.p[1]);
+            thunk->data.leaf.values.p[2] = &(chunk->values.p[2]);
             thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
             thunk->data.leaf.capt0.range.start = chunk->pos;
             thunk->data.leaf.capt0.range.end = ctx->cur;
@@ -6226,12 +6362,12 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_statements(pcc_context_t *ctx) {
         ctx->cur = p;
         pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
         pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_semicolons, &(chunk->thunks), NULL)) goto L0007;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0007;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_statements, &(chunk->thunks), &(chunk->values.p[1]))) goto L0007;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_statement_simple, &(chunk->thunks), &(chunk->values.p[1]))) goto L0007;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_statement_separator, &(chunk->thunks), &(chunk->values.p[2]))) goto L0007;
         {
             pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_statements_5, 3, 0);
             thunk->data.leaf.values.p[1] = &(chunk->values.p[1]);
+            thunk->data.leaf.values.p[2] = &(chunk->values.p[2]);
             thunk->data.leaf.capt0.range.start = chunk->pos;
             thunk->data.leaf.capt0.range.end = ctx->cur;
             pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
@@ -6243,9 +6379,10 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_statements(pcc_context_t *ctx) {
         ctx->cur = p;
         pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
         pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_semicolons, &(chunk->thunks), NULL)) goto L0008;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_statement_simple, &(chunk->thunks), &(chunk->values.p[1]))) goto L0008;
         {
             pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_statements_6, 3, 0);
+            thunk->data.leaf.values.p[1] = &(chunk->values.p[1]);
             thunk->data.leaf.capt0.range.start = chunk->pos;
             thunk->data.leaf.capt0.range.end = ctx->cur;
             pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
@@ -6254,6 +6391,37 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_statements(pcc_context_t *ctx) {
         }
         goto L0001;
     L0008:;
+        ctx->cur = p;
+        pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
+        pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_semicolons, &(chunk->thunks), NULL)) goto L0009;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0009;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_statements, &(chunk->thunks), &(chunk->values.p[0]))) goto L0009;
+        {
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_statements_7, 3, 0);
+            thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
+            thunk->data.leaf.capt0.range.start = chunk->pos;
+            thunk->data.leaf.capt0.range.end = ctx->cur;
+            pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
+            pcc_marker_value_set__copy_from(ctx->auxil, &(thunk->data.leaf.mvars), &(ctx->mvars.curr.set));
+            pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
+        }
+        goto L0001;
+    L0009:;
+        ctx->cur = p;
+        pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
+        pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_semicolons, &(chunk->thunks), NULL)) goto L0010;
+        {
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_statements_8, 3, 0);
+            thunk->data.leaf.capt0.range.start = chunk->pos;
+            thunk->data.leaf.capt0.range.end = ctx->cur;
+            pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
+            pcc_marker_value_set__copy_from(ctx->auxil, &(thunk->data.leaf.mvars), &(ctx->mvars.curr.set));
+            pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
+        }
+        goto L0001;
+    L0010:;
         ctx->cur = p;
         pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
         pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
@@ -6284,6 +6452,7 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_semicolons(pcc_context_t *ctx) {
             const size_t p = ctx->cur;
             MARK_VAR_AS_USED
             const size_t n = chunk->thunks.n;
+            if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0001;
             if (
                 pcc_refill_buffer(ctx, 1) < 1 ||
                 ctx->buffer.p[ctx->cur] != ';'
@@ -6409,45 +6578,6 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_statement_separator(pcc_context_t *c
         }
         goto L0001;
     L0003:;
-        ctx->cur = p;
-        pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
-        pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
-        {
-            for (;;) {
-                const size_t p = ctx->cur;
-                MARK_VAR_AS_USED
-                const size_t n = chunk->thunks.n;
-                {
-                    int u;
-                    const size_t n = pcc_get_char_as_utf32(ctx, &u);
-                    if (n == 0) goto L0010;
-                    if (!(
-                        u == 0x000020 ||
-                        u == 0x000009
-                    )) goto L0010;
-                    ctx->cur += n;
-                }
-                if (ctx->cur == p) break;
-                continue;
-            L0010:;
-                ctx->cur = p;
-                pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
-                pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
-                break;
-            }
-        }
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_line_comment, &(chunk->thunks), NULL)) goto L0009;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0009;
-        {
-            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_statement_separator_2, 0, 0);
-            thunk->data.leaf.capt0.range.start = chunk->pos;
-            thunk->data.leaf.capt0.range.end = ctx->cur;
-            pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
-            pcc_marker_value_set__copy_from(ctx->auxil, &(thunk->data.leaf.mvars), &(ctx->mvars.curr.set));
-            pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
-        }
-        goto L0001;
-    L0009:;
         ctx->cur = p;
         pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
         pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
@@ -7609,7 +7739,7 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_assignment(pcc_context_t *ctx) {
         ctx->cur = p;
         pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
         pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_ternary, &(chunk->thunks), &(chunk->values.p[0]))) goto L0004;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_assignment_target, &(chunk->thunks), &(chunk->values.p[0]))) goto L0004;
         if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0004;
         if (
             pcc_refill_buffer(ctx, 1) < 1 ||
@@ -7672,6 +7802,66 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_assignment(pcc_context_t *ctx) {
 L0000:;
     ctx->level--;
     PCC_DEBUG(ctx->auxil, PCC_DBG_NOMATCH, "assignment", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->cur - chunk->pos);
+    pcc_thunk_chunk__destroy(ctx, chunk);
+    return NULL;
+}
+
+static pcc_thunk_chunk_t *pcc_evaluate_rule_assignment_target(pcc_context_t *ctx) {
+    pcc_thunk_chunk_t *const chunk = pcc_thunk_chunk__create(ctx);
+    chunk->pos = ctx->cur;
+    PCC_DEBUG(ctx->auxil, PCC_DBG_EVALUATE, "assignment_target", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->buffer.n - chunk->pos);
+    ctx->level++;
+    pcc_value_table__resize(ctx->auxil, &(chunk->values), 1);
+    pcc_value_table__clear(ctx->auxil, &(chunk->values));
+    {
+        const size_t p = ctx->cur;
+        const size_t n = chunk->thunks.n;
+        if (
+            pcc_refill_buffer(ctx, 1) < 1 ||
+            ctx->buffer.p[ctx->cur] != '&'
+        ) goto L0002;
+        ctx->cur++;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0002;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_raw_primary, &(chunk->thunks), &(chunk->values.p[0]))) goto L0002;
+        {
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_assignment_target_0, 1, 0);
+            thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
+            thunk->data.leaf.capt0.range.start = chunk->pos;
+            thunk->data.leaf.capt0.range.end = ctx->cur;
+            pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
+            pcc_marker_value_set__copy_from(ctx->auxil, &(thunk->data.leaf.mvars), &(ctx->mvars.curr.set));
+            pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
+        }
+        goto L0001;
+    L0002:;
+        ctx->cur = p;
+        pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
+        pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_raw_primary, &(chunk->thunks), &(chunk->values.p[0]))) goto L0003;
+        {
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_assignment_target_1, 1, 0);
+            thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
+            thunk->data.leaf.capt0.range.start = chunk->pos;
+            thunk->data.leaf.capt0.range.end = ctx->cur;
+            pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
+            pcc_marker_value_set__copy_from(ctx->auxil, &(thunk->data.leaf.mvars), &(ctx->mvars.curr.set));
+            pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
+        }
+        goto L0001;
+    L0003:;
+        ctx->cur = p;
+        pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
+        pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
+        goto L0000;
+    L0001:;
+    }
+    ctx->level--;
+    PCC_DEBUG(ctx->auxil, PCC_DBG_MATCH, "assignment_target", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->cur - chunk->pos);
+    pcc_marker_variable_set_entry__copy(ctx->auxil, &(chunk->mvars), &(ctx->mvars.curr));
+    return chunk;
+L0000:;
+    ctx->level--;
+    PCC_DEBUG(ctx->auxil, PCC_DBG_NOMATCH, "assignment_target", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->cur - chunk->pos);
     pcc_thunk_chunk__destroy(ctx, chunk);
     return NULL;
 }
@@ -8104,20 +8294,6 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_bitwise_and(pcc_context_t *ctx) {
             ctx->cur = p;
             pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
         }
-        {
-            const size_t p = ctx->cur;
-            if (
-                pcc_refill_buffer(ctx, 1) < 1 ||
-                ctx->buffer.p[ctx->cur] != '('
-            ) goto L0004;
-            ctx->cur++;
-            ctx->cur = p;
-            pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
-            goto L0002;
-        L0004:;
-            ctx->cur = p;
-            pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
-        }
         if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0002;
         if (!pcc_apply_rule(ctx, pcc_evaluate_rule_comparison, &(chunk->thunks), &(chunk->values.p[1]))) goto L0002;
         {
@@ -8135,7 +8311,7 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_bitwise_and(pcc_context_t *ctx) {
         ctx->cur = p;
         pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
         pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_comparison, &(chunk->thunks), &(chunk->values.p[2]))) goto L0005;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_comparison, &(chunk->thunks), &(chunk->values.p[2]))) goto L0004;
         {
             pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_bitwise_and_1, 3, 0);
             thunk->data.leaf.values.p[2] = &(chunk->values.p[2]);
@@ -8146,7 +8322,7 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_bitwise_and(pcc_context_t *ctx) {
             pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
         }
         goto L0001;
-    L0005:;
+    L0004:;
         ctx->cur = p;
         pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
         pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
@@ -9006,14 +9182,14 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_dice(pcc_context_t *ctx) {
     chunk->pos = ctx->cur;
     PCC_DEBUG(ctx->auxil, PCC_DBG_EVALUATE, "dice", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->buffer.n - chunk->pos);
     ctx->level++;
-    pcc_value_table__resize(ctx->auxil, &(chunk->values), 4);
+    pcc_value_table__resize(ctx->auxil, &(chunk->values), 1);
     pcc_value_table__clear(ctx->auxil, &(chunk->values));
     {
         const size_t p = ctx->cur;
         const size_t n = chunk->thunks.n;
         if (!pcc_apply_rule(ctx, pcc_evaluate_rule_custom_dice, &(chunk->thunks), &(chunk->values.p[0]))) goto L0002;
         {
-            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_0, 4, 0);
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_0, 1, 0);
             thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
             thunk->data.leaf.capt0.range.start = chunk->pos;
             thunk->data.leaf.capt0.range.end = ctx->cur;
@@ -9026,8 +9202,105 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_dice(pcc_context_t *ctx) {
         ctx->cur = p;
         pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
         pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice, &(chunk->thunks), &(chunk->values.p[1]))) goto L0003;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0003;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_roll, &(chunk->thunks), &(chunk->values.p[0]))) goto L0003;
+        {
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_1, 1, 0);
+            thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
+            thunk->data.leaf.capt0.range.start = chunk->pos;
+            thunk->data.leaf.capt0.range.end = ctx->cur;
+            pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
+            pcc_marker_value_set__copy_from(ctx->auxil, &(thunk->data.leaf.mvars), &(ctx->mvars.curr.set));
+            pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
+        }
+        goto L0001;
+    L0003:;
+        ctx->cur = p;
+        pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
+        pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_special_dice, &(chunk->thunks), &(chunk->values.p[0]))) goto L0004;
+        {
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_2, 1, 0);
+            thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
+            thunk->data.leaf.capt0.range.start = chunk->pos;
+            thunk->data.leaf.capt0.range.end = ctx->cur;
+            pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
+            pcc_marker_value_set__copy_from(ctx->auxil, &(thunk->data.leaf.mvars), &(ctx->mvars.curr.set));
+            pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
+        }
+        goto L0001;
+    L0004:;
+        ctx->cur = p;
+        pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
+        pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_postfix, &(chunk->thunks), &(chunk->values.p[0]))) goto L0005;
+        {
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_3, 1, 0);
+            thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
+            thunk->data.leaf.capt0.range.start = chunk->pos;
+            thunk->data.leaf.capt0.range.end = ctx->cur;
+            pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
+            pcc_marker_value_set__copy_from(ctx->auxil, &(thunk->data.leaf.mvars), &(ctx->mvars.curr.set));
+            pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
+        }
+        goto L0001;
+    L0005:;
+        ctx->cur = p;
+        pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
+        pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
+        goto L0000;
+    L0001:;
+    }
+    ctx->level--;
+    PCC_DEBUG(ctx->auxil, PCC_DBG_MATCH, "dice", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->cur - chunk->pos);
+    pcc_marker_variable_set_entry__copy(ctx->auxil, &(chunk->mvars), &(ctx->mvars.curr));
+    return chunk;
+L0000:;
+    ctx->level--;
+    PCC_DEBUG(ctx->auxil, PCC_DBG_NOMATCH, "dice", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->cur - chunk->pos);
+    pcc_thunk_chunk__destroy(ctx, chunk);
+    return NULL;
+}
+
+static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_roll(pcc_context_t *ctx) {
+    pcc_thunk_chunk_t *const chunk = pcc_thunk_chunk__create(ctx);
+    chunk->pos = ctx->cur;
+    PCC_DEBUG(ctx->auxil, PCC_DBG_EVALUATE, "dice_roll", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->buffer.n - chunk->pos);
+    ctx->level++;
+    pcc_value_table__resize(ctx->auxil, &(chunk->values), 3);
+    pcc_value_table__clear(ctx->auxil, &(chunk->values));
+    {
+        const size_t p = ctx->cur;
+        const size_t n = chunk->thunks.n;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_roll, &(chunk->thunks), &(chunk->values.p[0]))) goto L0002;
+        {
+            int u;
+            const size_t n = pcc_get_char_as_utf32(ctx, &u);
+            if (n == 0) goto L0002;
+            if (!(
+                u == 0x000064 ||
+                u == 0x000044
+            )) goto L0002;
+            ctx->cur += n;
+        }
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_operand, &(chunk->thunks), &(chunk->values.p[1]))) goto L0002;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_modifiers, &(chunk->thunks), &(chunk->values.p[2]))) goto L0002;
+        {
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_roll_0, 3, 0);
+            thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
+            thunk->data.leaf.values.p[1] = &(chunk->values.p[1]);
+            thunk->data.leaf.values.p[2] = &(chunk->values.p[2]);
+            thunk->data.leaf.capt0.range.start = chunk->pos;
+            thunk->data.leaf.capt0.range.end = ctx->cur;
+            pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
+            pcc_marker_value_set__copy_from(ctx->auxil, &(thunk->data.leaf.mvars), &(ctx->mvars.curr.set));
+            pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
+        }
+        goto L0001;
+    L0002:;
+        ctx->cur = p;
+        pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
+        pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_operand, &(chunk->thunks), &(chunk->values.p[0]))) goto L0003;
         {
             int u;
             const size_t n = pcc_get_char_as_utf32(ctx, &u);
@@ -9038,14 +9311,13 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_dice(pcc_context_t *ctx) {
             )) goto L0003;
             ctx->cur += n;
         }
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0003;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_faces, &(chunk->thunks), &(chunk->values.p[2]))) goto L0003;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_modifiers, &(chunk->thunks), &(chunk->values.p[3]))) goto L0003;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_operand, &(chunk->thunks), &(chunk->values.p[1]))) goto L0003;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_modifiers, &(chunk->thunks), &(chunk->values.p[2]))) goto L0003;
         {
-            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_1, 4, 0);
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_roll_1, 3, 0);
+            thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
             thunk->data.leaf.values.p[1] = &(chunk->values.p[1]);
             thunk->data.leaf.values.p[2] = &(chunk->values.p[2]);
-            thunk->data.leaf.values.p[3] = &(chunk->values.p[3]);
             thunk->data.leaf.capt0.range.start = chunk->pos;
             thunk->data.leaf.capt0.range.end = ctx->cur;
             pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
@@ -9067,26 +9339,12 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_dice(pcc_context_t *ctx) {
             )) goto L0004;
             ctx->cur += n;
         }
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_operand, &(chunk->thunks), &(chunk->values.p[1]))) goto L0004;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_modifiers_single, &(chunk->thunks), &(chunk->values.p[2]))) goto L0004;
         {
-            const size_t p = ctx->cur;
-            if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0005;
-            if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_operand_start, &(chunk->thunks), NULL)) goto L0005;
-            ctx->cur = p;
-            pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
-            goto L0006;
-        L0005:;
-            ctx->cur = p;
-            pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
-            goto L0004;
-        L0006:;
-        }
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0004;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_faces, &(chunk->thunks), &(chunk->values.p[2]))) goto L0004;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_modifiers, &(chunk->thunks), &(chunk->values.p[3]))) goto L0004;
-        {
-            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_2, 4, 0);
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_roll_2, 3, 0);
+            thunk->data.leaf.values.p[1] = &(chunk->values.p[1]);
             thunk->data.leaf.values.p[2] = &(chunk->values.p[2]);
-            thunk->data.leaf.values.p[3] = &(chunk->values.p[3]);
             thunk->data.leaf.capt0.range.start = chunk->pos;
             thunk->data.leaf.capt0.range.end = ctx->cur;
             pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
@@ -9098,25 +9356,22 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_dice(pcc_context_t *ctx) {
         ctx->cur = p;
         pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
         pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_postfix_no_special, &(chunk->thunks), &(chunk->values.p[1]))) goto L0007;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0007;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_operand, &(chunk->thunks), &(chunk->values.p[0]))) goto L0005;
         {
             int u;
             const size_t n = pcc_get_char_as_utf32(ctx, &u);
-            if (n == 0) goto L0007;
+            if (n == 0) goto L0005;
             if (!(
                 u == 0x000064 ||
                 u == 0x000044
-            )) goto L0007;
+            )) goto L0005;
             ctx->cur += n;
         }
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0007;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_modifiers, &(chunk->thunks), &(chunk->values.p[3]))) goto L0007;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_special_dice_boundary, &(chunk->thunks), NULL)) goto L0007;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_modifiers, &(chunk->thunks), &(chunk->values.p[2]))) goto L0005;
         {
-            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_3, 4, 0);
-            thunk->data.leaf.values.p[1] = &(chunk->values.p[1]);
-            thunk->data.leaf.values.p[3] = &(chunk->values.p[3]);
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_roll_3, 3, 0);
+            thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
+            thunk->data.leaf.values.p[2] = &(chunk->values.p[2]);
             thunk->data.leaf.capt0.range.start = chunk->pos;
             thunk->data.leaf.capt0.range.end = ctx->cur;
             pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
@@ -9124,26 +9379,53 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_dice(pcc_context_t *ctx) {
             pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
         }
         goto L0001;
-    L0007:;
+    L0005:;
         ctx->cur = p;
         pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
         pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
         {
             int u;
             const size_t n = pcc_get_char_as_utf32(ctx, &u);
-            if (n == 0) goto L0008;
+            if (n == 0) goto L0006;
             if (!(
                 u == 0x000064 ||
                 u == 0x000044
-            )) goto L0008;
+            )) goto L0006;
             ctx->cur += n;
         }
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0008;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_modifiers, &(chunk->thunks), &(chunk->values.p[3]))) goto L0008;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_special_dice_boundary, &(chunk->thunks), NULL)) goto L0008;
         {
-            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_4, 4, 0);
-            thunk->data.leaf.values.p[3] = &(chunk->values.p[3]);
+            const size_t p = ctx->cur;
+            {
+                const size_t p = ctx->cur;
+                const size_t n = chunk->thunks.n;
+                if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_pair, &(chunk->thunks), NULL)) goto L0010;
+                goto L0009;
+            L0010:;
+                ctx->cur = p;
+                pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
+                pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
+                if (!pcc_apply_rule(ctx, pcc_evaluate_rule_special_dice_boundary, &(chunk->thunks), NULL)) goto L0011;
+                goto L0009;
+            L0011:;
+                ctx->cur = p;
+                pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
+                pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
+                goto L0007;
+            L0009:;
+            }
+            ctx->cur = p;
+            pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
+            goto L0008;
+        L0007:;
+            ctx->cur = p;
+            pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
+            goto L0006;
+        L0008:;
+        }
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_modifiers_single, &(chunk->thunks), &(chunk->values.p[2]))) goto L0006;
+        {
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_roll_4, 3, 0);
+            thunk->data.leaf.values.p[2] = &(chunk->values.p[2]);
             thunk->data.leaf.capt0.range.start = chunk->pos;
             thunk->data.leaf.capt0.range.end = ctx->cur;
             pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
@@ -9151,37 +9433,7 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_dice(pcc_context_t *ctx) {
             pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
         }
         goto L0001;
-    L0008:;
-        ctx->cur = p;
-        pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
-        pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_special_dice, &(chunk->thunks), &(chunk->values.p[0]))) goto L0009;
-        {
-            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_5, 4, 0);
-            thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
-            thunk->data.leaf.capt0.range.start = chunk->pos;
-            thunk->data.leaf.capt0.range.end = ctx->cur;
-            pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
-            pcc_marker_value_set__copy_from(ctx->auxil, &(thunk->data.leaf.mvars), &(ctx->mvars.curr.set));
-            pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
-        }
-        goto L0001;
-    L0009:;
-        ctx->cur = p;
-        pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
-        pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_postfix, &(chunk->thunks), &(chunk->values.p[0]))) goto L0010;
-        {
-            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_6, 4, 0);
-            thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
-            thunk->data.leaf.capt0.range.start = chunk->pos;
-            thunk->data.leaf.capt0.range.end = ctx->cur;
-            pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
-            pcc_marker_value_set__copy_from(ctx->auxil, &(thunk->data.leaf.mvars), &(ctx->mvars.curr.set));
-            pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
-        }
-        goto L0001;
-    L0010:;
+    L0006:;
         ctx->cur = p;
         pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
         pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
@@ -9189,12 +9441,12 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_dice(pcc_context_t *ctx) {
     L0001:;
     }
     ctx->level--;
-    PCC_DEBUG(ctx->auxil, PCC_DBG_MATCH, "dice", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->cur - chunk->pos);
+    PCC_DEBUG(ctx->auxil, PCC_DBG_MATCH, "dice_roll", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->cur - chunk->pos);
     pcc_marker_variable_set_entry__copy(ctx->auxil, &(chunk->mvars), &(ctx->mvars.curr));
     return chunk;
 L0000:;
     ctx->level--;
-    PCC_DEBUG(ctx->auxil, PCC_DBG_NOMATCH, "dice", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->cur - chunk->pos);
+    PCC_DEBUG(ctx->auxil, PCC_DBG_NOMATCH, "dice_roll", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->cur - chunk->pos);
     pcc_thunk_chunk__destroy(ctx, chunk);
     return NULL;
 }
@@ -9279,118 +9531,25 @@ L0000:;
     return NULL;
 }
 
-static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_faces(pcc_context_t *ctx) {
+static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_operand(pcc_context_t *ctx) {
     pcc_thunk_chunk_t *const chunk = pcc_thunk_chunk__create(ctx);
     chunk->pos = ctx->cur;
-    PCC_DEBUG(ctx->auxil, PCC_DBG_EVALUATE, "dice_faces", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->buffer.n - chunk->pos);
+    PCC_DEBUG(ctx->auxil, PCC_DBG_EVALUATE, "dice_operand", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->buffer.n - chunk->pos);
     ctx->level++;
     pcc_value_table__resize(ctx->auxil, &(chunk->values), 1);
     pcc_value_table__clear(ctx->auxil, &(chunk->values));
     {
         const size_t p = ctx->cur;
         const size_t n = chunk->thunks.n;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_primary, &(chunk->thunks), &(chunk->values.p[0]))) goto L0002;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_integer_number, &(chunk->thunks), &(chunk->values.p[0]))) goto L0002;
         {
-            const size_t p = ctx->cur;
-            if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0003;
-            {
-                const size_t p = ctx->cur;
-                const size_t n = chunk->thunks.n;
-                if (
-                    pcc_refill_buffer(ctx, 1) < 1 || (ctx->buffer.p + ctx->cur)[0] != 'k' ||
-                    pcc_refill_buffer(ctx, 2) < 2 || (ctx->buffer.p + ctx->cur)[1] != 'h'
-                ) goto L0006;
-                ctx->cur += 2;
-                goto L0005;
-            L0006:;
-                ctx->cur = p;
-                pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
-                pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
-                if (
-                    pcc_refill_buffer(ctx, 1) < 1 || (ctx->buffer.p + ctx->cur)[0] != 'k' ||
-                    pcc_refill_buffer(ctx, 2) < 2 || (ctx->buffer.p + ctx->cur)[1] != 'l'
-                ) goto L0007;
-                ctx->cur += 2;
-                goto L0005;
-            L0007:;
-                ctx->cur = p;
-                pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
-                pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
-                goto L0003;
-            L0005:;
-            }
-            ctx->cur = p;
-            pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
-            goto L0004;
-        L0003:;
-            ctx->cur = p;
-            pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
-            goto L0002;
-        L0004:;
-        }
-        {
-            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_faces_0, 1, 0);
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_operand_0, 1, 0);
             thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
             thunk->data.leaf.capt0.range.start = chunk->pos;
             thunk->data.leaf.capt0.range.end = ctx->cur;
             pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
             pcc_marker_value_set__copy_from(ctx->auxil, &(thunk->data.leaf.mvars), &(ctx->mvars.curr.set));
             pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
-        }
-        goto L0001;
-    L0002:;
-        ctx->cur = p;
-        pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
-        pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_postfix, &(chunk->thunks), &(chunk->values.p[0]))) goto L0008;
-        {
-            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_faces_1, 1, 0);
-            thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
-            thunk->data.leaf.capt0.range.start = chunk->pos;
-            thunk->data.leaf.capt0.range.end = ctx->cur;
-            pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
-            pcc_marker_value_set__copy_from(ctx->auxil, &(thunk->data.leaf.mvars), &(ctx->mvars.curr.set));
-            pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
-        }
-        goto L0001;
-    L0008:;
-        ctx->cur = p;
-        pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
-        pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
-        goto L0000;
-    L0001:;
-    }
-    ctx->level--;
-    PCC_DEBUG(ctx->auxil, PCC_DBG_MATCH, "dice_faces", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->cur - chunk->pos);
-    pcc_marker_variable_set_entry__copy(ctx->auxil, &(chunk->mvars), &(ctx->mvars.curr));
-    return chunk;
-L0000:;
-    ctx->level--;
-    PCC_DEBUG(ctx->auxil, PCC_DBG_NOMATCH, "dice_faces", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->cur - chunk->pos);
-    pcc_thunk_chunk__destroy(ctx, chunk);
-    return NULL;
-}
-
-static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_operand_start(pcc_context_t *ctx) {
-    pcc_thunk_chunk_t *const chunk = pcc_thunk_chunk__create(ctx);
-    chunk->pos = ctx->cur;
-    PCC_DEBUG(ctx->auxil, PCC_DBG_EVALUATE, "dice_operand_start", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->buffer.n - chunk->pos);
-    ctx->level++;
-    {
-        const size_t p = ctx->cur;
-        const size_t n = chunk->thunks.n;
-        {
-            int u;
-            const size_t n = pcc_get_char_as_utf32(ctx, &u);
-            if (n == 0) goto L0002;
-            if (!(
-                (u >= 0x000030 && u <= 0x000039) ||
-                u == 0x00002e ||
-                u == 0x000028 ||
-                u == 0x00002b ||
-                u == 0x00002d
-            )) goto L0002;
-            ctx->cur += n;
         }
         goto L0001;
     L0002:;
@@ -9398,37 +9557,43 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_operand_start(pcc_context_t *ct
         pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
         pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
         if (
-            pcc_refill_buffer(ctx, 1) < 1 || (ctx->buffer.p + ctx->cur)[0] != '\xef' ||
-            pcc_refill_buffer(ctx, 2) < 2 || (ctx->buffer.p + ctx->cur)[1] != '\xbc' ||
-            pcc_refill_buffer(ctx, 3) < 3 || (ctx->buffer.p + ctx->cur)[2] != '\x8b'
+            pcc_refill_buffer(ctx, 1) < 1 ||
+            ctx->buffer.p[ctx->cur] != '('
         ) goto L0003;
-        ctx->cur += 3;
+        ctx->cur++;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0003;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_assignment, &(chunk->thunks), &(chunk->values.p[0]))) goto L0003;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0003;
+        if (
+            pcc_refill_buffer(ctx, 1) < 1 ||
+            ctx->buffer.p[ctx->cur] != ')'
+        ) goto L0003;
+        ctx->cur++;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0003;
+        {
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_operand_1, 1, 0);
+            thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
+            thunk->data.leaf.capt0.range.start = chunk->pos;
+            thunk->data.leaf.capt0.range.end = ctx->cur;
+            pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
+            pcc_marker_value_set__copy_from(ctx->auxil, &(thunk->data.leaf.mvars), &(ctx->mvars.curr.set));
+            pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
+        }
         goto L0001;
     L0003:;
         ctx->cur = p;
         pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
         pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
-        if (
-            pcc_refill_buffer(ctx, 1) < 1 || (ctx->buffer.p + ctx->cur)[0] != '\xef' ||
-            pcc_refill_buffer(ctx, 2) < 2 || (ctx->buffer.p + ctx->cur)[1] != '\xbc' ||
-            pcc_refill_buffer(ctx, 3) < 3 || (ctx->buffer.p + ctx->cur)[2] != '\x8d'
-        ) goto L0004;
-        ctx->cur += 3;
-        goto L0001;
-    L0004:;
-        ctx->cur = p;
-        pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
-        pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
         goto L0000;
     L0001:;
     }
     ctx->level--;
-    PCC_DEBUG(ctx->auxil, PCC_DBG_MATCH, "dice_operand_start", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->cur - chunk->pos);
+    PCC_DEBUG(ctx->auxil, PCC_DBG_MATCH, "dice_operand", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->cur - chunk->pos);
     pcc_marker_variable_set_entry__copy(ctx->auxil, &(chunk->mvars), &(ctx->mvars.curr));
     return chunk;
 L0000:;
     ctx->level--;
-    PCC_DEBUG(ctx->auxil, PCC_DBG_NOMATCH, "dice_operand_start", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->cur - chunk->pos);
+    PCC_DEBUG(ctx->auxil, PCC_DBG_NOMATCH, "dice_operand", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->cur - chunk->pos);
     pcc_thunk_chunk__destroy(ctx, chunk);
     return NULL;
 }
@@ -9438,15 +9603,15 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_modifiers(pcc_context_t *ctx) {
     chunk->pos = ctx->cur;
     PCC_DEBUG(ctx->auxil, PCC_DBG_EVALUATE, "dice_modifiers", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->buffer.n - chunk->pos);
     ctx->level++;
-    pcc_value_table__resize(ctx->auxil, &(chunk->values), 2);
+    pcc_value_table__resize(ctx->auxil, &(chunk->values), 3);
     pcc_value_table__clear(ctx->auxil, &(chunk->values));
     {
         const size_t p = ctx->cur;
         const size_t n = chunk->thunks.n;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_modifier, &(chunk->thunks), &(chunk->values.p[0]))) goto L0002;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_modifiers, &(chunk->thunks), &(chunk->values.p[1]))) goto L0002;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_pick, &(chunk->thunks), &(chunk->values.p[0]))) goto L0002;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_clamp, &(chunk->thunks), &(chunk->values.p[1]))) goto L0002;
         {
-            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_modifiers_0, 2, 0);
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_modifiers_0, 3, 0);
             thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
             thunk->data.leaf.values.p[1] = &(chunk->values.p[1]);
             thunk->data.leaf.capt0.range.start = chunk->pos;
@@ -9460,8 +9625,38 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_modifiers(pcc_context_t *ctx) {
         ctx->cur = p;
         pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
         pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_pick, &(chunk->thunks), &(chunk->values.p[2]))) goto L0003;
         {
-            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_modifiers_1, 2, 0);
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_modifiers_1, 3, 0);
+            thunk->data.leaf.values.p[2] = &(chunk->values.p[2]);
+            thunk->data.leaf.capt0.range.start = chunk->pos;
+            thunk->data.leaf.capt0.range.end = ctx->cur;
+            pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
+            pcc_marker_value_set__copy_from(ctx->auxil, &(thunk->data.leaf.mvars), &(ctx->mvars.curr.set));
+            pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
+        }
+        goto L0001;
+    L0003:;
+        ctx->cur = p;
+        pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
+        pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_clamp, &(chunk->thunks), &(chunk->values.p[2]))) goto L0004;
+        {
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_modifiers_2, 3, 0);
+            thunk->data.leaf.values.p[2] = &(chunk->values.p[2]);
+            thunk->data.leaf.capt0.range.start = chunk->pos;
+            thunk->data.leaf.capt0.range.end = ctx->cur;
+            pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
+            pcc_marker_value_set__copy_from(ctx->auxil, &(thunk->data.leaf.mvars), &(ctx->mvars.curr.set));
+            pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
+        }
+        goto L0001;
+    L0004:;
+        ctx->cur = p;
+        pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
+        pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
+        {
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_modifiers_3, 3, 0);
             thunk->data.leaf.capt0.range.start = chunk->pos;
             thunk->data.leaf.capt0.range.end = ctx->cur;
             pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
@@ -9476,10 +9671,81 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_modifiers(pcc_context_t *ctx) {
     return chunk;
 }
 
-static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_modifier(pcc_context_t *ctx) {
+static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_modifiers_single(pcc_context_t *ctx) {
     pcc_thunk_chunk_t *const chunk = pcc_thunk_chunk__create(ctx);
     chunk->pos = ctx->cur;
-    PCC_DEBUG(ctx->auxil, PCC_DBG_EVALUATE, "dice_modifier", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->buffer.n - chunk->pos);
+    PCC_DEBUG(ctx->auxil, PCC_DBG_EVALUATE, "dice_modifiers_single", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->buffer.n - chunk->pos);
+    ctx->level++;
+    pcc_value_table__resize(ctx->auxil, &(chunk->values), 3);
+    pcc_value_table__clear(ctx->auxil, &(chunk->values));
+    {
+        const size_t p = ctx->cur;
+        const size_t n = chunk->thunks.n;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_pair, &(chunk->thunks), &(chunk->values.p[0]))) goto L0002;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_clamp, &(chunk->thunks), &(chunk->values.p[1]))) goto L0002;
+        {
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_modifiers_single_0, 3, 0);
+            thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
+            thunk->data.leaf.values.p[1] = &(chunk->values.p[1]);
+            thunk->data.leaf.capt0.range.start = chunk->pos;
+            thunk->data.leaf.capt0.range.end = ctx->cur;
+            pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
+            pcc_marker_value_set__copy_from(ctx->auxil, &(thunk->data.leaf.mvars), &(ctx->mvars.curr.set));
+            pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
+        }
+        goto L0001;
+    L0002:;
+        ctx->cur = p;
+        pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
+        pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_pair, &(chunk->thunks), &(chunk->values.p[2]))) goto L0003;
+        {
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_modifiers_single_1, 3, 0);
+            thunk->data.leaf.values.p[2] = &(chunk->values.p[2]);
+            thunk->data.leaf.capt0.range.start = chunk->pos;
+            thunk->data.leaf.capt0.range.end = ctx->cur;
+            pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
+            pcc_marker_value_set__copy_from(ctx->auxil, &(thunk->data.leaf.mvars), &(ctx->mvars.curr.set));
+            pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
+        }
+        goto L0001;
+    L0003:;
+        ctx->cur = p;
+        pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
+        pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_modifiers, &(chunk->thunks), &(chunk->values.p[2]))) goto L0004;
+        {
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_modifiers_single_2, 3, 0);
+            thunk->data.leaf.values.p[2] = &(chunk->values.p[2]);
+            thunk->data.leaf.capt0.range.start = chunk->pos;
+            thunk->data.leaf.capt0.range.end = ctx->cur;
+            pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
+            pcc_marker_value_set__copy_from(ctx->auxil, &(thunk->data.leaf.mvars), &(ctx->mvars.curr.set));
+            pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
+        }
+        goto L0001;
+    L0004:;
+        ctx->cur = p;
+        pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
+        pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
+        goto L0000;
+    L0001:;
+    }
+    ctx->level--;
+    PCC_DEBUG(ctx->auxil, PCC_DBG_MATCH, "dice_modifiers_single", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->cur - chunk->pos);
+    pcc_marker_variable_set_entry__copy(ctx->auxil, &(chunk->mvars), &(ctx->mvars.curr));
+    return chunk;
+L0000:;
+    ctx->level--;
+    PCC_DEBUG(ctx->auxil, PCC_DBG_NOMATCH, "dice_modifiers_single", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->cur - chunk->pos);
+    pcc_thunk_chunk__destroy(ctx, chunk);
+    return NULL;
+}
+
+static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_pick(pcc_context_t *ctx) {
+    pcc_thunk_chunk_t *const chunk = pcc_thunk_chunk__create(ctx);
+    chunk->pos = ctx->cur;
+    PCC_DEBUG(ctx->auxil, PCC_DBG_EVALUATE, "dice_pick", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->buffer.n - chunk->pos);
     ctx->level++;
     pcc_value_table__resize(ctx->auxil, &(chunk->values), 1);
     pcc_value_table__clear(ctx->auxil, &(chunk->values));
@@ -9517,10 +9783,9 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_modifier(pcc_context_t *ctx) {
             goto L0002;
         L0003:;
         }
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0002;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_modifier_value, &(chunk->thunks), &(chunk->values.p[0]))) goto L0002;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_operand, &(chunk->thunks), &(chunk->values.p[0]))) goto L0002;
         {
-            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_modifier_0, 1, 0);
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_pick_0, 1, 0);
             thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
             thunk->data.leaf.capt0.range.start = chunk->pos;
             thunk->data.leaf.capt0.range.end = ctx->cur;
@@ -9565,7 +9830,7 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_modifier(pcc_context_t *ctx) {
         L0007:;
         }
         {
-            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_modifier_1, 1, 0);
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_pick_1, 1, 0);
             thunk->data.leaf.capt0.range.start = chunk->pos;
             thunk->data.leaf.capt0.range.end = ctx->cur;
             pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
@@ -9608,10 +9873,9 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_modifier(pcc_context_t *ctx) {
             goto L0010;
         L0011:;
         }
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0010;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_modifier_value, &(chunk->thunks), &(chunk->values.p[0]))) goto L0010;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_operand, &(chunk->thunks), &(chunk->values.p[0]))) goto L0010;
         {
-            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_modifier_2, 1, 0);
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_pick_2, 1, 0);
             thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
             thunk->data.leaf.capt0.range.start = chunk->pos;
             thunk->data.leaf.capt0.range.end = ctx->cur;
@@ -9656,7 +9920,7 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_modifier(pcc_context_t *ctx) {
         L0015:;
         }
         {
-            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_modifier_3, 1, 0);
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_pick_3, 1, 0);
             thunk->data.leaf.capt0.range.start = chunk->pos;
             thunk->data.leaf.capt0.range.end = ctx->cur;
             pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
@@ -9673,10 +9937,9 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_modifier(pcc_context_t *ctx) {
             pcc_refill_buffer(ctx, 2) < 2 || (ctx->buffer.p + ctx->cur)[1] != 'h'
         ) goto L0018;
         ctx->cur += 2;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0018;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_modifier_value, &(chunk->thunks), &(chunk->values.p[0]))) goto L0018;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_operand, &(chunk->thunks), &(chunk->values.p[0]))) goto L0018;
         {
-            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_modifier_4, 1, 0);
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_pick_4, 1, 0);
             thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
             thunk->data.leaf.capt0.range.start = chunk->pos;
             thunk->data.leaf.capt0.range.end = ctx->cur;
@@ -9691,14 +9954,11 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_modifier(pcc_context_t *ctx) {
         pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
         if (
             pcc_refill_buffer(ctx, 1) < 1 || (ctx->buffer.p + ctx->cur)[0] != 'd' ||
-            pcc_refill_buffer(ctx, 2) < 2 || (ctx->buffer.p + ctx->cur)[1] != 'l'
+            pcc_refill_buffer(ctx, 2) < 2 || (ctx->buffer.p + ctx->cur)[1] != 'h'
         ) goto L0019;
         ctx->cur += 2;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0019;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_modifier_value, &(chunk->thunks), &(chunk->values.p[0]))) goto L0019;
         {
-            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_modifier_5, 1, 0);
-            thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_pick_5, 1, 0);
             thunk->data.leaf.capt0.range.start = chunk->pos;
             thunk->data.leaf.capt0.range.end = ctx->cur;
             pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
@@ -9712,11 +9972,13 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_modifier(pcc_context_t *ctx) {
         pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
         if (
             pcc_refill_buffer(ctx, 1) < 1 || (ctx->buffer.p + ctx->cur)[0] != 'd' ||
-            pcc_refill_buffer(ctx, 2) < 2 || (ctx->buffer.p + ctx->cur)[1] != 'h'
+            pcc_refill_buffer(ctx, 2) < 2 || (ctx->buffer.p + ctx->cur)[1] != 'l'
         ) goto L0020;
         ctx->cur += 2;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_operand, &(chunk->thunks), &(chunk->values.p[0]))) goto L0020;
         {
-            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_modifier_6, 1, 0);
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_pick_6, 1, 0);
+            thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
             thunk->data.leaf.capt0.range.start = chunk->pos;
             thunk->data.leaf.capt0.range.end = ctx->cur;
             pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
@@ -9734,7 +9996,7 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_modifier(pcc_context_t *ctx) {
         ) goto L0021;
         ctx->cur += 2;
         {
-            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_modifier_7, 1, 0);
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_pick_7, 1, 0);
             thunk->data.leaf.capt0.range.start = chunk->pos;
             thunk->data.leaf.capt0.range.end = ctx->cur;
             pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
@@ -9746,16 +10008,39 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_modifier(pcc_context_t *ctx) {
         ctx->cur = p;
         pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
         pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
+        goto L0000;
+    L0001:;
+    }
+    ctx->level--;
+    PCC_DEBUG(ctx->auxil, PCC_DBG_MATCH, "dice_pick", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->cur - chunk->pos);
+    pcc_marker_variable_set_entry__copy(ctx->auxil, &(chunk->mvars), &(ctx->mvars.curr));
+    return chunk;
+L0000:;
+    ctx->level--;
+    PCC_DEBUG(ctx->auxil, PCC_DBG_NOMATCH, "dice_pick", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->cur - chunk->pos);
+    pcc_thunk_chunk__destroy(ctx, chunk);
+    return NULL;
+}
+
+static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_clamp(pcc_context_t *ctx) {
+    pcc_thunk_chunk_t *const chunk = pcc_thunk_chunk__create(ctx);
+    chunk->pos = ctx->cur;
+    PCC_DEBUG(ctx->auxil, PCC_DBG_EVALUATE, "dice_clamp", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->buffer.n - chunk->pos);
+    ctx->level++;
+    pcc_value_table__resize(ctx->auxil, &(chunk->values), 1);
+    pcc_value_table__clear(ctx->auxil, &(chunk->values));
+    {
+        const size_t p = ctx->cur;
+        const size_t n = chunk->thunks.n;
         if (
             pcc_refill_buffer(ctx, 1) < 1 || (ctx->buffer.p + ctx->cur)[0] != 'm' ||
             pcc_refill_buffer(ctx, 2) < 2 || (ctx->buffer.p + ctx->cur)[1] != 'i' ||
             pcc_refill_buffer(ctx, 3) < 3 || (ctx->buffer.p + ctx->cur)[2] != 'n'
-        ) goto L0022;
+        ) goto L0002;
         ctx->cur += 3;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0022;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_modifier_value, &(chunk->thunks), &(chunk->values.p[0]))) goto L0022;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_operand, &(chunk->thunks), &(chunk->values.p[0]))) goto L0002;
         {
-            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_modifier_8, 1, 0);
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_clamp_0, 1, 0);
             thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
             thunk->data.leaf.capt0.range.start = chunk->pos;
             thunk->data.leaf.capt0.range.end = ctx->cur;
@@ -9764,7 +10049,7 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_modifier(pcc_context_t *ctx) {
             pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
         }
         goto L0001;
-    L0022:;
+    L0002:;
         ctx->cur = p;
         pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
         pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
@@ -9772,12 +10057,11 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_modifier(pcc_context_t *ctx) {
             pcc_refill_buffer(ctx, 1) < 1 || (ctx->buffer.p + ctx->cur)[0] != 'm' ||
             pcc_refill_buffer(ctx, 2) < 2 || (ctx->buffer.p + ctx->cur)[1] != 'a' ||
             pcc_refill_buffer(ctx, 3) < 3 || (ctx->buffer.p + ctx->cur)[2] != 'x'
-        ) goto L0023;
+        ) goto L0003;
         ctx->cur += 3;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0023;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_modifier_value, &(chunk->thunks), &(chunk->values.p[0]))) goto L0023;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_operand, &(chunk->thunks), &(chunk->values.p[0]))) goto L0003;
         {
-            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_modifier_9, 1, 0);
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_clamp_1, 1, 0);
             thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
             thunk->data.leaf.capt0.range.start = chunk->pos;
             thunk->data.leaf.capt0.range.end = ctx->cur;
@@ -9786,10 +10070,32 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_modifier(pcc_context_t *ctx) {
             pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
         }
         goto L0001;
-    L0023:;
+    L0003:;
         ctx->cur = p;
         pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
         pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
+        goto L0000;
+    L0001:;
+    }
+    ctx->level--;
+    PCC_DEBUG(ctx->auxil, PCC_DBG_MATCH, "dice_clamp", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->cur - chunk->pos);
+    pcc_marker_variable_set_entry__copy(ctx->auxil, &(chunk->mvars), &(ctx->mvars.curr));
+    return chunk;
+L0000:;
+    ctx->level--;
+    PCC_DEBUG(ctx->auxil, PCC_DBG_NOMATCH, "dice_clamp", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->cur - chunk->pos);
+    pcc_thunk_chunk__destroy(ctx, chunk);
+    return NULL;
+}
+
+static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_pair(pcc_context_t *ctx) {
+    pcc_thunk_chunk_t *const chunk = pcc_thunk_chunk__create(ctx);
+    chunk->pos = ctx->cur;
+    PCC_DEBUG(ctx->auxil, PCC_DBG_EVALUATE, "dice_pair", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->buffer.n - chunk->pos);
+    ctx->level++;
+    {
+        const size_t p = ctx->cur;
+        const size_t n = chunk->thunks.n;
         {
             const size_t p = ctx->cur;
             const size_t n = chunk->thunks.n;
@@ -9800,10 +10106,10 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_modifier(pcc_context_t *ctx) {
                 pcc_refill_buffer(ctx, 4) < 4 || (ctx->buffer.p + ctx->cur)[3] != '\xe5' ||
                 pcc_refill_buffer(ctx, 5) < 5 || (ctx->buffer.p + ctx->cur)[4] != '\x8a' ||
                 pcc_refill_buffer(ctx, 6) < 6 || (ctx->buffer.p + ctx->cur)[5] != '\xbf'
-            ) goto L0026;
+            ) goto L0004;
             ctx->cur += 6;
-            goto L0025;
-        L0026:;
+            goto L0003;
+        L0004:;
             ctx->cur = p;
             pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
             pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
@@ -9814,18 +10120,18 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_modifier(pcc_context_t *ctx) {
                 pcc_refill_buffer(ctx, 4) < 4 || (ctx->buffer.p + ctx->cur)[3] != '\xe5' ||
                 pcc_refill_buffer(ctx, 5) < 5 || (ctx->buffer.p + ctx->cur)[4] != '\x8b' ||
                 pcc_refill_buffer(ctx, 6) < 6 || (ctx->buffer.p + ctx->cur)[5] != '\xa2'
-            ) goto L0027;
+            ) goto L0005;
             ctx->cur += 6;
-            goto L0025;
-        L0027:;
+            goto L0003;
+        L0005:;
             ctx->cur = p;
             pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
             pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
-            goto L0024;
-        L0025:;
+            goto L0002;
+        L0003:;
         }
         {
-            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_modifier_10, 1, 0);
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_pair_0, 0, 0);
             thunk->data.leaf.capt0.range.start = chunk->pos;
             thunk->data.leaf.capt0.range.end = ctx->cur;
             pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
@@ -9833,7 +10139,7 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_modifier(pcc_context_t *ctx) {
             pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
         }
         goto L0001;
-    L0024:;
+    L0002:;
         ctx->cur = p;
         pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
         pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
@@ -9847,10 +10153,10 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_modifier(pcc_context_t *ctx) {
                 pcc_refill_buffer(ctx, 4) < 4 || (ctx->buffer.p + ctx->cur)[3] != '\xe5' ||
                 pcc_refill_buffer(ctx, 5) < 5 || (ctx->buffer.p + ctx->cur)[4] != '\x8a' ||
                 pcc_refill_buffer(ctx, 6) < 6 || (ctx->buffer.p + ctx->cur)[5] != '\xbf'
-            ) goto L0030;
+            ) goto L0008;
             ctx->cur += 6;
-            goto L0029;
-        L0030:;
+            goto L0007;
+        L0008:;
             ctx->cur = p;
             pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
             pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
@@ -9861,18 +10167,18 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_modifier(pcc_context_t *ctx) {
                 pcc_refill_buffer(ctx, 4) < 4 || (ctx->buffer.p + ctx->cur)[3] != '\xe5' ||
                 pcc_refill_buffer(ctx, 5) < 5 || (ctx->buffer.p + ctx->cur)[4] != '\x8b' ||
                 pcc_refill_buffer(ctx, 6) < 6 || (ctx->buffer.p + ctx->cur)[5] != '\xa2'
-            ) goto L0031;
+            ) goto L0009;
             ctx->cur += 6;
-            goto L0029;
-        L0031:;
+            goto L0007;
+        L0009:;
             ctx->cur = p;
             pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
             pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
-            goto L0028;
-        L0029:;
+            goto L0006;
+        L0007:;
         }
         {
-            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_modifier_11, 1, 0);
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dice_pair_1, 0, 0);
             thunk->data.leaf.capt0.range.start = chunk->pos;
             thunk->data.leaf.capt0.range.end = ctx->cur;
             pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
@@ -9880,7 +10186,7 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_modifier(pcc_context_t *ctx) {
             pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
         }
         goto L0001;
-    L0028:;
+    L0006:;
         ctx->cur = p;
         pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
         pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
@@ -9888,40 +10194,12 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_dice_modifier(pcc_context_t *ctx) {
     L0001:;
     }
     ctx->level--;
-    PCC_DEBUG(ctx->auxil, PCC_DBG_MATCH, "dice_modifier", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->cur - chunk->pos);
+    PCC_DEBUG(ctx->auxil, PCC_DBG_MATCH, "dice_pair", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->cur - chunk->pos);
     pcc_marker_variable_set_entry__copy(ctx->auxil, &(chunk->mvars), &(ctx->mvars.curr));
     return chunk;
 L0000:;
     ctx->level--;
-    PCC_DEBUG(ctx->auxil, PCC_DBG_NOMATCH, "dice_modifier", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->cur - chunk->pos);
-    pcc_thunk_chunk__destroy(ctx, chunk);
-    return NULL;
-}
-
-static pcc_thunk_chunk_t *pcc_evaluate_rule_modifier_value(pcc_context_t *ctx) {
-    pcc_thunk_chunk_t *const chunk = pcc_thunk_chunk__create(ctx);
-    chunk->pos = ctx->cur;
-    PCC_DEBUG(ctx->auxil, PCC_DBG_EVALUATE, "modifier_value", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->buffer.n - chunk->pos);
-    ctx->level++;
-    pcc_value_table__resize(ctx->auxil, &(chunk->values), 1);
-    pcc_value_table__clear(ctx->auxil, &(chunk->values));
-    if (!pcc_apply_rule(ctx, pcc_evaluate_rule_primary, &(chunk->thunks), &(chunk->values.p[0]))) goto L0000;
-    {
-        pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_modifier_value_0, 1, 0);
-        thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
-        thunk->data.leaf.capt0.range.start = chunk->pos;
-        thunk->data.leaf.capt0.range.end = ctx->cur;
-        pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
-        pcc_marker_value_set__copy_from(ctx->auxil, &(thunk->data.leaf.mvars), &(ctx->mvars.curr.set));
-        pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
-    }
-    ctx->level--;
-    PCC_DEBUG(ctx->auxil, PCC_DBG_MATCH, "modifier_value", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->cur - chunk->pos);
-    pcc_marker_variable_set_entry__copy(ctx->auxil, &(chunk->mvars), &(ctx->mvars.curr));
-    return chunk;
-L0000:;
-    ctx->level--;
-    PCC_DEBUG(ctx->auxil, PCC_DBG_NOMATCH, "modifier_value", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->cur - chunk->pos);
+    PCC_DEBUG(ctx->auxil, PCC_DBG_NOMATCH, "dice_pair", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->cur - chunk->pos);
     pcc_thunk_chunk__destroy(ctx, chunk);
     return NULL;
 }
@@ -9936,26 +10214,21 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_special_dice(pcc_context_t *ctx) {
     {
         const size_t p = ctx->cur;
         const size_t n = chunk->thunks.n;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_postfix_no_special, &(chunk->thunks), &(chunk->values.p[0]))) goto L0002;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0002;
         {
             int u;
             const size_t n = pcc_get_char_as_utf32(ctx, &u);
             if (n == 0) goto L0002;
             if (!(
-                u == 0x000061 ||
-                u == 0x000041
+                u == 0x000062 ||
+                u == 0x000042
             )) goto L0002;
             ctx->cur += n;
         }
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0002;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_postfix_no_special, &(chunk->thunks), &(chunk->values.p[1]))) goto L0002;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_wod_options, &(chunk->thunks), &(chunk->values.p[2]))) goto L0002;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_operand, &(chunk->thunks), &(chunk->values.p[0]))) goto L0002;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_special_dice_boundary, &(chunk->thunks), NULL)) goto L0002;
         {
             pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_special_dice_0, 5, 0);
             thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
-            thunk->data.leaf.values.p[1] = &(chunk->values.p[1]);
-            thunk->data.leaf.values.p[2] = &(chunk->values.p[2]);
             thunk->data.leaf.capt0.range.start = chunk->pos;
             thunk->data.leaf.capt0.range.end = ctx->cur;
             pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
@@ -9967,26 +10240,21 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_special_dice(pcc_context_t *ctx) {
         ctx->cur = p;
         pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
         pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_postfix_no_special, &(chunk->thunks), &(chunk->values.p[0]))) goto L0003;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0003;
         {
             int u;
             const size_t n = pcc_get_char_as_utf32(ctx, &u);
             if (n == 0) goto L0003;
             if (!(
-                u == 0x000063 ||
-                u == 0x000043
+                u == 0x000070 ||
+                u == 0x000050
             )) goto L0003;
             ctx->cur += n;
         }
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0003;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_postfix_no_special, &(chunk->thunks), &(chunk->values.p[3]))) goto L0003;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dc_options, &(chunk->thunks), &(chunk->values.p[2]))) goto L0003;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_operand, &(chunk->thunks), &(chunk->values.p[0]))) goto L0003;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_special_dice_boundary, &(chunk->thunks), NULL)) goto L0003;
         {
             pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_special_dice_1, 5, 0);
             thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
-            thunk->data.leaf.values.p[3] = &(chunk->values.p[3]);
-            thunk->data.leaf.values.p[2] = &(chunk->values.p[2]);
             thunk->data.leaf.capt0.range.start = chunk->pos;
             thunk->data.leaf.capt0.range.end = ctx->cur;
             pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
@@ -10008,11 +10276,9 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_special_dice(pcc_context_t *ctx) {
             )) goto L0004;
             ctx->cur += n;
         }
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_number, &(chunk->thunks), &(chunk->values.p[4]))) goto L0004;
         if (!pcc_apply_rule(ctx, pcc_evaluate_rule_special_dice_boundary, &(chunk->thunks), NULL)) goto L0004;
         {
             pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_special_dice_2, 5, 0);
-            thunk->data.leaf.values.p[4] = &(chunk->values.p[4]);
             thunk->data.leaf.capt0.range.start = chunk->pos;
             thunk->data.leaf.capt0.range.end = ctx->cur;
             pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
@@ -10034,11 +10300,9 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_special_dice(pcc_context_t *ctx) {
             )) goto L0005;
             ctx->cur += n;
         }
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_number, &(chunk->thunks), &(chunk->values.p[4]))) goto L0005;
         if (!pcc_apply_rule(ctx, pcc_evaluate_rule_special_dice_boundary, &(chunk->thunks), NULL)) goto L0005;
         {
             pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_special_dice_3, 5, 0);
-            thunk->data.leaf.values.p[4] = &(chunk->values.p[4]);
             thunk->data.leaf.capt0.range.start = chunk->pos;
             thunk->data.leaf.capt0.range.end = ctx->cur;
             pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
@@ -10050,19 +10314,24 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_special_dice(pcc_context_t *ctx) {
         ctx->cur = p;
         pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
         pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_operand, &(chunk->thunks), &(chunk->values.p[1]))) goto L0006;
         {
             int u;
             const size_t n = pcc_get_char_as_utf32(ctx, &u);
             if (n == 0) goto L0006;
             if (!(
-                u == 0x000062 ||
-                u == 0x000042
+                u == 0x000061 ||
+                u == 0x000041
             )) goto L0006;
             ctx->cur += n;
         }
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_special_dice_boundary, &(chunk->thunks), NULL)) goto L0006;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_operand, &(chunk->thunks), &(chunk->values.p[2]))) goto L0006;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_wod_options, &(chunk->thunks), &(chunk->values.p[3]))) goto L0006;
         {
             pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_special_dice_4, 5, 0);
+            thunk->data.leaf.values.p[1] = &(chunk->values.p[1]);
+            thunk->data.leaf.values.p[2] = &(chunk->values.p[2]);
+            thunk->data.leaf.values.p[3] = &(chunk->values.p[3]);
             thunk->data.leaf.capt0.range.start = chunk->pos;
             thunk->data.leaf.capt0.range.end = ctx->cur;
             pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
@@ -10079,14 +10348,18 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_special_dice(pcc_context_t *ctx) {
             const size_t n = pcc_get_char_as_utf32(ctx, &u);
             if (n == 0) goto L0007;
             if (!(
-                u == 0x000070 ||
-                u == 0x000050
+                u == 0x000061 ||
+                u == 0x000041
             )) goto L0007;
             ctx->cur += n;
         }
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_special_dice_boundary, &(chunk->thunks), NULL)) goto L0007;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_operand, &(chunk->thunks), &(chunk->values.p[2]))) goto L0007;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_wod_options, &(chunk->thunks), &(chunk->values.p[3]))) goto L0007;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_boundary, &(chunk->thunks), NULL)) goto L0007;
         {
             pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_special_dice_5, 5, 0);
+            thunk->data.leaf.values.p[2] = &(chunk->values.p[2]);
+            thunk->data.leaf.values.p[3] = &(chunk->values.p[3]);
             thunk->data.leaf.capt0.range.start = chunk->pos;
             thunk->data.leaf.capt0.range.end = ctx->cur;
             pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
@@ -10098,19 +10371,24 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_special_dice(pcc_context_t *ctx) {
         ctx->cur = p;
         pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
         pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_operand, &(chunk->thunks), &(chunk->values.p[1]))) goto L0008;
         {
             int u;
             const size_t n = pcc_get_char_as_utf32(ctx, &u);
             if (n == 0) goto L0008;
             if (!(
-                u == 0x000066 ||
-                u == 0x000046
+                u == 0x000063 ||
+                u == 0x000043
             )) goto L0008;
             ctx->cur += n;
         }
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_special_dice_boundary, &(chunk->thunks), NULL)) goto L0008;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_operand, &(chunk->thunks), &(chunk->values.p[4]))) goto L0008;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dc_options, &(chunk->thunks), &(chunk->values.p[3]))) goto L0008;
         {
             pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_special_dice_6, 5, 0);
+            thunk->data.leaf.values.p[1] = &(chunk->values.p[1]);
+            thunk->data.leaf.values.p[4] = &(chunk->values.p[4]);
+            thunk->data.leaf.values.p[3] = &(chunk->values.p[3]);
             thunk->data.leaf.capt0.range.start = chunk->pos;
             thunk->data.leaf.capt0.range.end = ctx->cur;
             pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
@@ -10119,6 +10397,30 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_special_dice(pcc_context_t *ctx) {
         }
         goto L0001;
     L0008:;
+        ctx->cur = p;
+        pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
+        pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
+        {
+            int u;
+            const size_t n = pcc_get_char_as_utf32(ctx, &u);
+            if (n == 0) goto L0009;
+            if (!(
+                u == 0x000066 ||
+                u == 0x000046
+            )) goto L0009;
+            ctx->cur += n;
+        }
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_special_dice_boundary, &(chunk->thunks), NULL)) goto L0009;
+        {
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_special_dice_7, 5, 0);
+            thunk->data.leaf.capt0.range.start = chunk->pos;
+            thunk->data.leaf.capt0.range.end = ctx->cur;
+            pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
+            pcc_marker_value_set__copy_from(ctx->auxil, &(thunk->data.leaf.mvars), &(ctx->mvars.curr.set));
+            pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
+        }
+        goto L0001;
+    L0009:;
         ctx->cur = p;
         pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
         pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
@@ -10261,8 +10563,7 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_wod_option(pcc_context_t *ctx) {
             )) goto L0002;
             ctx->cur += n;
         }
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0002;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_postfix_no_special, &(chunk->thunks), &(chunk->values.p[0]))) goto L0002;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_operand, &(chunk->thunks), &(chunk->values.p[0]))) goto L0002;
         {
             pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_wod_option_0, 1, 0);
             thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
@@ -10287,8 +10588,7 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_wod_option(pcc_context_t *ctx) {
             )) goto L0003;
             ctx->cur += n;
         }
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0003;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_postfix_no_special, &(chunk->thunks), &(chunk->values.p[0]))) goto L0003;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_operand, &(chunk->thunks), &(chunk->values.p[0]))) goto L0003;
         {
             pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_wod_option_1, 1, 0);
             thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
@@ -10313,8 +10613,7 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_wod_option(pcc_context_t *ctx) {
             )) goto L0004;
             ctx->cur += n;
         }
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0004;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_postfix_no_special, &(chunk->thunks), &(chunk->values.p[0]))) goto L0004;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_operand, &(chunk->thunks), &(chunk->values.p[0]))) goto L0004;
         {
             pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_wod_option_2, 1, 0);
             thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
@@ -10403,8 +10702,7 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_dc_option(pcc_context_t *ctx) {
         )) goto L0000;
         ctx->cur += n;
     }
-    if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0000;
-    if (!pcc_apply_rule(ctx, pcc_evaluate_rule_postfix_no_special, &(chunk->thunks), &(chunk->values.p[0]))) goto L0000;
+    if (!pcc_apply_rule(ctx, pcc_evaluate_rule_dice_operand, &(chunk->thunks), &(chunk->values.p[0]))) goto L0000;
     {
         pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_dc_option_0, 1, 0);
         thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
@@ -10430,19 +10728,49 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_postfix(pcc_context_t *ctx) {
     chunk->pos = ctx->cur;
     PCC_DEBUG(ctx->auxil, PCC_DBG_EVALUATE, "postfix", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->buffer.n - chunk->pos);
     ctx->level++;
-    pcc_value_table__resize(ctx->auxil, &(chunk->values), 2);
+    pcc_value_table__resize(ctx->auxil, &(chunk->values), 3);
     pcc_value_table__clear(ctx->auxil, &(chunk->values));
-    if (!pcc_apply_rule(ctx, pcc_evaluate_rule_primary, &(chunk->thunks), &(chunk->values.p[0]))) goto L0000;
-    if (!pcc_apply_rule(ctx, pcc_evaluate_rule_suffixes, &(chunk->thunks), &(chunk->values.p[1]))) goto L0000;
     {
-        pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_postfix_0, 2, 0);
-        thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
-        thunk->data.leaf.values.p[1] = &(chunk->values.p[1]);
-        thunk->data.leaf.capt0.range.start = chunk->pos;
-        thunk->data.leaf.capt0.range.end = ctx->cur;
-        pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
-        pcc_marker_value_set__copy_from(ctx->auxil, &(thunk->data.leaf.mvars), &(ctx->mvars.curr.set));
-        pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
+        const size_t p = ctx->cur;
+        const size_t n = chunk->thunks.n;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_array_literal, &(chunk->thunks), &(chunk->values.p[0]))) goto L0002;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_array_pick, &(chunk->thunks), &(chunk->values.p[1]))) goto L0002;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_suffixes, &(chunk->thunks), &(chunk->values.p[2]))) goto L0002;
+        {
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_postfix_0, 3, 0);
+            thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
+            thunk->data.leaf.values.p[1] = &(chunk->values.p[1]);
+            thunk->data.leaf.values.p[2] = &(chunk->values.p[2]);
+            thunk->data.leaf.capt0.range.start = chunk->pos;
+            thunk->data.leaf.capt0.range.end = ctx->cur;
+            pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
+            pcc_marker_value_set__copy_from(ctx->auxil, &(thunk->data.leaf.mvars), &(ctx->mvars.curr.set));
+            pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
+        }
+        goto L0001;
+    L0002:;
+        ctx->cur = p;
+        pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
+        pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_primary, &(chunk->thunks), &(chunk->values.p[0]))) goto L0003;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_suffixes, &(chunk->thunks), &(chunk->values.p[2]))) goto L0003;
+        {
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_postfix_1, 3, 0);
+            thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
+            thunk->data.leaf.values.p[2] = &(chunk->values.p[2]);
+            thunk->data.leaf.capt0.range.start = chunk->pos;
+            thunk->data.leaf.capt0.range.end = ctx->cur;
+            pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
+            pcc_marker_value_set__copy_from(ctx->auxil, &(thunk->data.leaf.mvars), &(ctx->mvars.curr.set));
+            pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
+        }
+        goto L0001;
+    L0003:;
+        ctx->cur = p;
+        pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
+        pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
+        goto L0000;
+    L0001:;
     }
     ctx->level--;
     PCC_DEBUG(ctx->auxil, PCC_DBG_MATCH, "postfix", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->cur - chunk->pos);
@@ -10451,36 +10779,6 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_postfix(pcc_context_t *ctx) {
 L0000:;
     ctx->level--;
     PCC_DEBUG(ctx->auxil, PCC_DBG_NOMATCH, "postfix", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->cur - chunk->pos);
-    pcc_thunk_chunk__destroy(ctx, chunk);
-    return NULL;
-}
-
-static pcc_thunk_chunk_t *pcc_evaluate_rule_postfix_no_special(pcc_context_t *ctx) {
-    pcc_thunk_chunk_t *const chunk = pcc_thunk_chunk__create(ctx);
-    chunk->pos = ctx->cur;
-    PCC_DEBUG(ctx->auxil, PCC_DBG_EVALUATE, "postfix_no_special", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->buffer.n - chunk->pos);
-    ctx->level++;
-    pcc_value_table__resize(ctx->auxil, &(chunk->values), 2);
-    pcc_value_table__clear(ctx->auxil, &(chunk->values));
-    if (!pcc_apply_rule(ctx, pcc_evaluate_rule_primary, &(chunk->thunks), &(chunk->values.p[0]))) goto L0000;
-    if (!pcc_apply_rule(ctx, pcc_evaluate_rule_suffixes, &(chunk->thunks), &(chunk->values.p[1]))) goto L0000;
-    {
-        pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_postfix_no_special_0, 2, 0);
-        thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
-        thunk->data.leaf.values.p[1] = &(chunk->values.p[1]);
-        thunk->data.leaf.capt0.range.start = chunk->pos;
-        thunk->data.leaf.capt0.range.end = ctx->cur;
-        pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
-        pcc_marker_value_set__copy_from(ctx->auxil, &(thunk->data.leaf.mvars), &(ctx->mvars.curr.set));
-        pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
-    }
-    ctx->level--;
-    PCC_DEBUG(ctx->auxil, PCC_DBG_MATCH, "postfix_no_special", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->cur - chunk->pos);
-    pcc_marker_variable_set_entry__copy(ctx->auxil, &(chunk->mvars), &(ctx->mvars.curr));
-    return chunk;
-L0000:;
-    ctx->level--;
-    PCC_DEBUG(ctx->auxil, PCC_DBG_NOMATCH, "postfix_no_special", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->cur - chunk->pos);
     pcc_thunk_chunk__destroy(ctx, chunk);
     return NULL;
 }
@@ -10737,84 +11035,6 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_suffix(pcc_context_t *ctx) {
         ctx->cur = p;
         pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
         pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
-        if (
-            pcc_refill_buffer(ctx, 1) < 1 || (ctx->buffer.p + ctx->cur)[0] != 'k' ||
-            pcc_refill_buffer(ctx, 2) < 2 || (ctx->buffer.p + ctx->cur)[1] != 'h'
-        ) goto L0007;
-        ctx->cur += 2;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_number, &(chunk->thunks), &(chunk->values.p[2]))) goto L0007;
-        {
-            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_suffix_5, 4, 0);
-            thunk->data.leaf.values.p[2] = &(chunk->values.p[2]);
-            thunk->data.leaf.capt0.range.start = chunk->pos;
-            thunk->data.leaf.capt0.range.end = ctx->cur;
-            pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
-            pcc_marker_value_set__copy_from(ctx->auxil, &(thunk->data.leaf.mvars), &(ctx->mvars.curr.set));
-            pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
-        }
-        goto L0001;
-    L0007:;
-        ctx->cur = p;
-        pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
-        pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
-        if (
-            pcc_refill_buffer(ctx, 1) < 1 || (ctx->buffer.p + ctx->cur)[0] != 'k' ||
-            pcc_refill_buffer(ctx, 2) < 2 || (ctx->buffer.p + ctx->cur)[1] != 'h'
-        ) goto L0008;
-        ctx->cur += 2;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_boundary, &(chunk->thunks), NULL)) goto L0008;
-        {
-            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_suffix_6, 4, 0);
-            thunk->data.leaf.capt0.range.start = chunk->pos;
-            thunk->data.leaf.capt0.range.end = ctx->cur;
-            pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
-            pcc_marker_value_set__copy_from(ctx->auxil, &(thunk->data.leaf.mvars), &(ctx->mvars.curr.set));
-            pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
-        }
-        goto L0001;
-    L0008:;
-        ctx->cur = p;
-        pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
-        pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
-        if (
-            pcc_refill_buffer(ctx, 1) < 1 || (ctx->buffer.p + ctx->cur)[0] != 'k' ||
-            pcc_refill_buffer(ctx, 2) < 2 || (ctx->buffer.p + ctx->cur)[1] != 'l'
-        ) goto L0009;
-        ctx->cur += 2;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_number, &(chunk->thunks), &(chunk->values.p[2]))) goto L0009;
-        {
-            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_suffix_7, 4, 0);
-            thunk->data.leaf.values.p[2] = &(chunk->values.p[2]);
-            thunk->data.leaf.capt0.range.start = chunk->pos;
-            thunk->data.leaf.capt0.range.end = ctx->cur;
-            pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
-            pcc_marker_value_set__copy_from(ctx->auxil, &(thunk->data.leaf.mvars), &(ctx->mvars.curr.set));
-            pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
-        }
-        goto L0001;
-    L0009:;
-        ctx->cur = p;
-        pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
-        pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
-        if (
-            pcc_refill_buffer(ctx, 1) < 1 || (ctx->buffer.p + ctx->cur)[0] != 'k' ||
-            pcc_refill_buffer(ctx, 2) < 2 || (ctx->buffer.p + ctx->cur)[1] != 'l'
-        ) goto L0010;
-        ctx->cur += 2;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_boundary, &(chunk->thunks), NULL)) goto L0010;
-        {
-            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_suffix_8, 4, 0);
-            thunk->data.leaf.capt0.range.start = chunk->pos;
-            thunk->data.leaf.capt0.range.end = ctx->cur;
-            pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
-            pcc_marker_value_set__copy_from(ctx->auxil, &(thunk->data.leaf.mvars), &(ctx->mvars.curr.set));
-            pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
-        }
-        goto L0001;
-    L0010:;
-        ctx->cur = p;
-        pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
-        pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
         goto L0000;
     L0001:;
     }
@@ -10825,6 +11045,110 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_suffix(pcc_context_t *ctx) {
 L0000:;
     ctx->level--;
     PCC_DEBUG(ctx->auxil, PCC_DBG_NOMATCH, "suffix", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->cur - chunk->pos);
+    pcc_thunk_chunk__destroy(ctx, chunk);
+    return NULL;
+}
+
+static pcc_thunk_chunk_t *pcc_evaluate_rule_array_pick(pcc_context_t *ctx) {
+    pcc_thunk_chunk_t *const chunk = pcc_thunk_chunk__create(ctx);
+    chunk->pos = ctx->cur;
+    PCC_DEBUG(ctx->auxil, PCC_DBG_EVALUATE, "array_pick", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->buffer.n - chunk->pos);
+    ctx->level++;
+    pcc_value_table__resize(ctx->auxil, &(chunk->values), 1);
+    pcc_value_table__clear(ctx->auxil, &(chunk->values));
+    {
+        const size_t p = ctx->cur;
+        const size_t n = chunk->thunks.n;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0002;
+        if (
+            pcc_refill_buffer(ctx, 1) < 1 || (ctx->buffer.p + ctx->cur)[0] != 'k' ||
+            pcc_refill_buffer(ctx, 2) < 2 || (ctx->buffer.p + ctx->cur)[1] != 'h'
+        ) goto L0002;
+        ctx->cur += 2;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_integer_number, &(chunk->thunks), &(chunk->values.p[0]))) goto L0002;
+        {
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_array_pick_0, 1, 0);
+            thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
+            thunk->data.leaf.capt0.range.start = chunk->pos;
+            thunk->data.leaf.capt0.range.end = ctx->cur;
+            pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
+            pcc_marker_value_set__copy_from(ctx->auxil, &(thunk->data.leaf.mvars), &(ctx->mvars.curr.set));
+            pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
+        }
+        goto L0001;
+    L0002:;
+        ctx->cur = p;
+        pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
+        pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0003;
+        if (
+            pcc_refill_buffer(ctx, 1) < 1 || (ctx->buffer.p + ctx->cur)[0] != 'k' ||
+            pcc_refill_buffer(ctx, 2) < 2 || (ctx->buffer.p + ctx->cur)[1] != 'h'
+        ) goto L0003;
+        ctx->cur += 2;
+        {
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_array_pick_1, 1, 0);
+            thunk->data.leaf.capt0.range.start = chunk->pos;
+            thunk->data.leaf.capt0.range.end = ctx->cur;
+            pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
+            pcc_marker_value_set__copy_from(ctx->auxil, &(thunk->data.leaf.mvars), &(ctx->mvars.curr.set));
+            pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
+        }
+        goto L0001;
+    L0003:;
+        ctx->cur = p;
+        pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
+        pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0004;
+        if (
+            pcc_refill_buffer(ctx, 1) < 1 || (ctx->buffer.p + ctx->cur)[0] != 'k' ||
+            pcc_refill_buffer(ctx, 2) < 2 || (ctx->buffer.p + ctx->cur)[1] != 'l'
+        ) goto L0004;
+        ctx->cur += 2;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_integer_number, &(chunk->thunks), &(chunk->values.p[0]))) goto L0004;
+        {
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_array_pick_2, 1, 0);
+            thunk->data.leaf.values.p[0] = &(chunk->values.p[0]);
+            thunk->data.leaf.capt0.range.start = chunk->pos;
+            thunk->data.leaf.capt0.range.end = ctx->cur;
+            pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
+            pcc_marker_value_set__copy_from(ctx->auxil, &(thunk->data.leaf.mvars), &(ctx->mvars.curr.set));
+            pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
+        }
+        goto L0001;
+    L0004:;
+        ctx->cur = p;
+        pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
+        pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_sp, &(chunk->thunks), NULL)) goto L0005;
+        if (
+            pcc_refill_buffer(ctx, 1) < 1 || (ctx->buffer.p + ctx->cur)[0] != 'k' ||
+            pcc_refill_buffer(ctx, 2) < 2 || (ctx->buffer.p + ctx->cur)[1] != 'l'
+        ) goto L0005;
+        ctx->cur += 2;
+        {
+            pcc_thunk_t *const thunk = pcc_thunk__create_leaf(ctx, pcc_action_array_pick_3, 1, 0);
+            thunk->data.leaf.capt0.range.start = chunk->pos;
+            thunk->data.leaf.capt0.range.end = ctx->cur;
+            pcc_char_array__resize(ctx->auxil, &(thunk->data.leaf.capt0.string), 0);
+            pcc_marker_value_set__copy_from(ctx->auxil, &(thunk->data.leaf.mvars), &(ctx->mvars.curr.set));
+            pcc_thunk_array__add(ctx, &(chunk->thunks), thunk);
+        }
+        goto L0001;
+    L0005:;
+        ctx->cur = p;
+        pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
+        pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
+        goto L0000;
+    L0001:;
+    }
+    ctx->level--;
+    PCC_DEBUG(ctx->auxil, PCC_DBG_MATCH, "array_pick", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->cur - chunk->pos);
+    pcc_marker_variable_set_entry__copy(ctx->auxil, &(chunk->mvars), &(ctx->mvars.curr));
+    return chunk;
+L0000:;
+    ctx->level--;
+    PCC_DEBUG(ctx->auxil, PCC_DBG_NOMATCH, "array_pick", ctx->level, chunk->pos, ctx->buffer.p + chunk->pos, ctx->cur - chunk->pos);
     pcc_thunk_chunk__destroy(ctx, chunk);
     return NULL;
 }
@@ -12819,7 +13143,7 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_boundary(pcc_context_t *ctx) {
     ctx->level++;
     {
         const size_t p = ctx->cur;
-        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_ident_continue, &(chunk->thunks), NULL)) goto L0001;
+        if (!pcc_apply_rule(ctx, pcc_evaluate_rule_ident_continue_no_colon, &(chunk->thunks), NULL)) goto L0001;
         ctx->cur = p;
         pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
         goto L0000;
@@ -12868,7 +13192,17 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_ident_start(pcc_context_t *ctx) {
             const size_t n = pcc_get_char_as_utf32(ctx, &u);
             if (n == 0) goto L0003;
             if (
-                (u >= 0x000000 && u <= 0x00007f)
+                (u >= 0x000000 && u <= 0x00007f) ||
+                u == 0x0000d7 ||
+                u == 0x0000f7 ||
+                (u >= 0x002000 && u <= 0x00200b) ||
+                (u >= 0x00200e && u <= 0x002bff) ||
+                (u >= 0x003000 && u <= 0x003004) ||
+                (u >= 0x003008 && u <= 0x003020) ||
+                (u >= 0x00ff00 && u <= 0x00ff20) ||
+                (u >= 0x00ff3b && u <= 0x00ff40) ||
+                (u >= 0x00ff5b && u <= 0x00ff65) ||
+                (u >= 0x01f000 && u <= 0x01faff)
             ) goto L0003;
             ctx->cur += n;
         }
@@ -12923,7 +13257,21 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_ident_continue(pcc_context_t *ctx) {
             const size_t n = pcc_get_char_as_utf32(ctx, &u);
             if (n == 0) goto L0003;
             if (
-                (u >= 0x000000 && u <= 0x00007f)
+                (u >= 0x000000 && u <= 0x00007f) ||
+                u == 0x0000d7 ||
+                u == 0x0000f7 ||
+                (u >= 0x002000 && u <= 0x00200b) ||
+                (u >= 0x00200e && u <= 0x002bff) ||
+                (u >= 0x003000 && u <= 0x003004) ||
+                (u >= 0x003008 && u <= 0x00300f) ||
+                (u >= 0x003012 && u <= 0x003020) ||
+                (u >= 0x00ff00 && u <= 0x00ff07) ||
+                (u >= 0x00ff0a && u <= 0x00ff0f) ||
+                (u >= 0x00ff1a && u <= 0x00ff20) ||
+                (u >= 0x00ff3b && u <= 0x00ff3e) ||
+                u == 0x00ff40 ||
+                (u >= 0x00ff5b && u <= 0x00ff65) ||
+                (u >= 0x01f000 && u <= 0x01faff)
             ) goto L0003;
             ctx->cur += n;
         }
@@ -12977,7 +13325,21 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_ident_continue_no_colon(pcc_context_
             const size_t n = pcc_get_char_as_utf32(ctx, &u);
             if (n == 0) goto L0003;
             if (
-                (u >= 0x000000 && u <= 0x00007f)
+                (u >= 0x000000 && u <= 0x00007f) ||
+                u == 0x0000d7 ||
+                u == 0x0000f7 ||
+                (u >= 0x002000 && u <= 0x00200b) ||
+                (u >= 0x00200e && u <= 0x002bff) ||
+                (u >= 0x003000 && u <= 0x003004) ||
+                (u >= 0x003008 && u <= 0x00300f) ||
+                (u >= 0x003012 && u <= 0x003020) ||
+                (u >= 0x00ff00 && u <= 0x00ff07) ||
+                (u >= 0x00ff0a && u <= 0x00ff0f) ||
+                (u >= 0x00ff1a && u <= 0x00ff20) ||
+                (u >= 0x00ff3b && u <= 0x00ff3e) ||
+                u == 0x00ff40 ||
+                (u >= 0x00ff5b && u <= 0x00ff65) ||
+                (u >= 0x01f000 && u <= 0x01faff)
             ) goto L0003;
             ctx->cur += n;
         }
@@ -13011,33 +13373,16 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_sp(pcc_context_t *ctx) {
             MARK_VAR_AS_USED
             const size_t n = chunk->thunks.n;
             {
-                const size_t p = ctx->cur;
-                const size_t n = chunk->thunks.n;
-                {
-                    int u;
-                    const size_t n = pcc_get_char_as_utf32(ctx, &u);
-                    if (n == 0) goto L0003;
-                    if (!(
-                        u == 0x000020 ||
-                        u == 0x000009 ||
-                        u == 0x00000d ||
-                        u == 0x00000a
-                    )) goto L0003;
-                    ctx->cur += n;
-                }
-                goto L0002;
-            L0003:;
-                ctx->cur = p;
-                pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
-                pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
-                if (!pcc_apply_rule(ctx, pcc_evaluate_rule_line_comment, &(chunk->thunks), NULL)) goto L0004;
-                goto L0002;
-            L0004:;
-                ctx->cur = p;
-                pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
-                pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
-                goto L0001;
-            L0002:;
+                int u;
+                const size_t n = pcc_get_char_as_utf32(ctx, &u);
+                if (n == 0) goto L0001;
+                if (!(
+                    u == 0x000020 ||
+                    u == 0x000009 ||
+                    u == 0x00000d ||
+                    u == 0x00000a
+                )) goto L0001;
+                ctx->cur += n;
             }
             if (ctx->cur == p) break;
             continue;
@@ -13068,33 +13413,16 @@ static pcc_thunk_chunk_t *pcc_evaluate_rule_sp1(pcc_context_t *ctx) {
             MARK_VAR_AS_USED
             const size_t n = chunk->thunks.n;
             {
-                const size_t p = ctx->cur;
-                const size_t n = chunk->thunks.n;
-                {
-                    int u;
-                    const size_t n = pcc_get_char_as_utf32(ctx, &u);
-                    if (n == 0) goto L0003;
-                    if (!(
-                        u == 0x000020 ||
-                        u == 0x000009 ||
-                        u == 0x00000d ||
-                        u == 0x00000a
-                    )) goto L0003;
-                    ctx->cur += n;
-                }
-                goto L0002;
-            L0003:;
-                ctx->cur = p;
-                pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
-                pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
-                if (!pcc_apply_rule(ctx, pcc_evaluate_rule_line_comment, &(chunk->thunks), NULL)) goto L0004;
-                goto L0002;
-            L0004:;
-                ctx->cur = p;
-                pcc_marker_variable_set_record__restore(ctx->auxil, &(ctx->mvars), ctx->pos + ctx->cur);
-                pcc_thunk_array__revert(ctx, &(chunk->thunks), n);
-                goto L0001;
-            L0002:;
+                int u;
+                const size_t n = pcc_get_char_as_utf32(ctx, &u);
+                if (n == 0) goto L0001;
+                if (!(
+                    u == 0x000020 ||
+                    u == 0x000009 ||
+                    u == 0x00000d ||
+                    u == 0x00000a
+                )) goto L0001;
+                ctx->cur += n;
             }
             if (ctx->cur == p) break;
             continue;

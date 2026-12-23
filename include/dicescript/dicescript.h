@@ -83,6 +83,8 @@ typedef struct dicescript_runtime_options {
     int enable_dice_fate;
     int enable_dice_wod;
     int enable_dice_double_cross;
+    /* Reject if/while/func/return, leaving expressions and assignments. */
+    int disable_blocks;
 } dicescript_runtime_options;
 
 typedef struct dicescript_script_result {
@@ -102,6 +104,8 @@ typedef struct dicescript_script_result {
     size_t consumed_bytes;
     char matched[DICESCRIPT_MAX_DETAIL];
     char rest[DICESCRIPT_MAX_DETAIL];
+    /* Nonzero when the parsed text contains dice, arithmetic or a call. */
+    int has_calculation;
 } dicescript_script_result;
 
 /* A load callback returns the required byte count including the trailing NUL.

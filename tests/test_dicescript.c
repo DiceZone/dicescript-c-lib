@@ -485,7 +485,7 @@ static void test_full_vm_templates_computed_and_dice(void) {
     result = run_script(context, "&attack=1+2; [typeId(&attack),attack,repr(loadRaw('attack'))]");
     CHECK(result.ok && strcmp(result.text, "[5, 3, '&(1+2)']") == 0);
 
-    result = run_script(context, "count=2; faces=6; count d faces");
+    result = run_script(context, "count=2; faces=6; (count)d(faces)");
     CHECK(result.ok && result.integer == 12);
 
     dicescript_context_destroy(context);
@@ -1164,7 +1164,6 @@ static void test_full_vm_keep_and_drop(void) {
         {"4d6k3", "14"},  {"4d6k", "6"},   {"4d6q2", "4"},    {"4d6q", "1"},     {"4d6dl1", "14"},
         {"4d6dh1", "9"},  {"4d6dl", "14"}, {"4d6dh", "9"},    {"4d6kh3+1", "15"}, {"4d(6)kh3", "14"},
         {"4d6kh(1+2)", "14"}, {"[5,1,6]kh2", "11"}, {"[5,1,6]kl", "1"},
-        {"2d6 kh1", "6"},
     };
     size_t i;
     for (i = 0; i < sizeof(cases) / sizeof(cases[0]); ++i) {
@@ -1179,6 +1178,73 @@ static void test_full_vm_keep_and_drop(void) {
         if (context != NULL) expect_text(context, cases[i].script, cases[i].expected);
         dicescript_context_destroy(context);
     }
+}
+
+/* What ends an expression, and what is shown for it: compared with upstream. */
+static void test_full_vm_prefix_like_upstream(void) {
+    static const struct {
+        const char *script, *matched, *rest, *text, *detail;
+        int calculation;
+    } cases[] = {   /* dice show 5, 1, 6, 3, 5, 1, ... */
+        {"4df+2", "4d", "f+2", "15", "15[4D100=5+1+6+3]", 1},
+        {"1d6.5", "1d6", ".5", "5", "", 1},
+        {"4d6优势", "4d6", "优势", "15", "15[4d6=5+1+6+3]", 1},
+        {"d20优势+2", "d20优势+2", "", "7", "5[d20优势={5 | 1}]+2", 1},
+        {"2D6KH1", "2D6K", "H1", "5", "5[2D6K={5 | 1}]", 1},
+        {"1d 6", "1d", " 6", "5", "5[D100]", 1},
+        {"1d手枪", "1d", "手枪", "5", "5[D100]", 1},
+        {"1d6=3", "1d6", "=3", "5", "", 1},
+        {"1d6+d，原因", "1d6+d", "，原因", "6", "5[1d6]+1[D100]", 1},
+        {"1d6//2", "1d6", "//2", "5", "", 1},
+        {"1d6 ;1d8", "1d6 ;1d8", "", "1", "5[1d6] ;1[1d8]", 1},
+        {"2d6kh2", "2d6kh2", "", "6", "6[2d6kh2=5+1]", 1},
+        {"b(2)", "b(2)", "", "5", "5[b(2)=(D100=5,奖励1 6)]", 1},
+        {"a5", "a5", "", "0", "0[a5=成功0/2 轮数:2 {<5>},{1}]", 1},
+        {"3a6k3", "3a6k3", "", "3", "3[3a6k3=成功3/4 轮数:2 {5*,1,<6*>},{3*}]", 1},
+        {"3a11", "3a11", "", "0", "0[3a11=成功0/3 {5,1,6}]", 1},
+        {"3c6", "3c6", "", "13", "13[3c6=出目13/4 轮数:2 {5,1,<6>},{3}]", 1},
+        {"f", "f", "", "1", "1[f=0-++]", 1},
+        {"[5,1,6]kh原因", "[5,1,6]kh", "原因", "6", "", 1},
+        {"12", "12", "", "12", "", 0},
+        {"&atk=1d6", "&atk=1d6", "", "&(1d6)", "", 0},
+        {"2^-1", "2^-1", "", "0", "", 1},
+    };
+    size_t i;
+    for (i = 0; i < sizeof(cases) / sizeof(cases[0]); ++i) {
+        uint32_t next = 0;
+        dicescript_script_result result;
+        dicescript_runtime_options options;
+        dicescript_context *context;
+        dicescript_default_runtime_options(&options);
+        options.dice.random_userdata = &next;
+        options.dice.random = random_faces;
+        options.enable_dice_coc = options.enable_dice_fate = 1;
+        options.enable_dice_wod = options.enable_dice_double_cross = 1;
+        options.disable_blocks = 1;
+        context = dicescript_context_create(&options);
+        CHECK(context != NULL);
+        if (context == NULL) return;
+        memset(&result, 0, sizeof(result));
+        (void)dicescript_context_run(context, cases[i].script, &result);
+        if (!result.ok || strcmp(result.matched, cases[i].matched) != 0 ||
+            strcmp(result.rest, cases[i].rest) != 0 || strcmp(result.text, cases[i].text) != 0 ||
+            strcmp(result.detail, cases[i].detail) != 0 ||
+            result.has_calculation != cases[i].calculation) {
+            fprintf(stderr, "PREFIX [%s]: <%s> <%s> <%s> <%s> %d %s\n", cases[i].script, result.matched,
+                    result.rest, result.text, result.detail, result.has_calculation, result.error);
+            ++failures;
+        }
+        CHECK(!dicescript_context_run(context, "if 1 { 2 }", &result));
+        CHECK(!dicescript_context_run(context, "4d6k0", &result));
+        dicescript_context_destroy(context);
+    }
+}
+
+/* A bonus die of 00 on units of 0 is 100, not an improvement to 0. */
+static void test_bonus_die_on_round_tens(void) {
+    random_sequence sequence = {{49, 9}, 2, 0, 0};
+    dicescript_result result = eval_with("b", random_from_sequence, &sequence);
+    CHECK(result.ok && result.integer == 50);
 }
 
 int main(void) {
@@ -1207,6 +1273,8 @@ int main(void) {
     test_upstream_host_intercept_hooks();
     test_upstream_extended_corpus();
     test_full_vm_keep_and_drop();
+    test_full_vm_prefix_like_upstream();
+    test_bonus_die_on_round_tens();
     if (failures != 0) {
         fprintf(stderr, "%d test(s) failed\n", failures);
         return 1;

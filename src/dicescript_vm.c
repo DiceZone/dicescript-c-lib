@@ -180,6 +180,7 @@ struct dicescript_context {
     ds_dict globals;
     uint64_t steps;
     uint32_t dice_rolls;
+    int has_calculation;
     uint32_t sample_count;
     int32_t samples[DICESCRIPT_MAX_SAMPLES];
     dicescript_error_kind error_kind;
@@ -513,6 +514,15 @@ static int ds_decode_tagged_text(ds_exec *exec, const char *tagged_json,
                                  ds_value *value);
 static ds_value ds_disabled_special_as_identifier(ds_exec *exec,
                                                   ds_ast_t *node);
+
+/* Shortest decimal text that reads back as the same number. */
+static void ds_format_double(char *text, size_t size, double value) {
+    int digits;
+    for (digits = 15; digits <= 17; ++digits) {
+        (void)snprintf(text, size, "%.*g", digits, value);
+        if (strtod(text, NULL) == value) break;
+    }
+}
 
 static void ds_detail_list_init(ds_detail_list *list, const char *source,
                                 size_t source_length) {
@@ -1474,7 +1484,7 @@ static int ds_value_key(ds_exec *exec, ds_value value, ds_buffer *buffer) {
         return ds_buffer_append(buffer, text);
     }
     if (value.type == DICESCRIPT_VALUE_FLOAT) {
-        char text[96]; (void)snprintf(text, sizeof(text), "%.15g", value.as.number);
+        char text[96]; ds_format_double(text, sizeof(text), value.as.number);
         return ds_buffer_append(buffer, text);
     }
     ds_set_error(exec->context, DICESCRIPT_ERROR_EVALUATION,
@@ -1865,7 +1875,7 @@ static ds_value ds_binary(ds_exec *exec, ds_ast_kind kind, ds_value left, ds_val
         case DS_AST_POWER:
             result = pow(a, b);
             if (!isfinite(result)) { ds_set_error(exec->context, DICESCRIPT_ERROR_EVALUATION, "power result is not finite"); exec->flow = DS_FLOW_ERROR; return ds_null(); }
-            if (ai && bi && ib >= 0 && result >= (double)INT64_MIN && result <= (double)INT64_MAX) return ds_int((int64_t)result);
+            if (ai && bi && result >= (double)INT64_MIN && result <= (double)INT64_MAX) return ds_int((int64_t)result);
             return ds_float(result);
         case DS_AST_BIT_AND: if (!ai || !bi) break; return ds_int(ia & ib);
         case DS_AST_BIT_OR: if (!ai || !bi) break; return ds_int(ia | ib);
@@ -1923,7 +1933,7 @@ static void ds_dice_detail_parts(const char *expression, const char *legacy,
     const char *open = legacy != NULL ? strstr(legacy, "=[") : NULL;
     const char *close = legacy != NULL ? strrchr(legacy, ']') : NULL;
     char rolls[DICESCRIPT_MAX_DETAIL];
-    char *tokens[128];
+    char *tokens[DICESCRIPT_MAX_DETAIL / 2];
     size_t count = 0, i, body_length;
     int keep_kind = 0, reverse = 0;
     int64_t amount = 1, picked;
@@ -1989,7 +1999,7 @@ static void ds_dice_detail_parts(const char *expression, const char *legacy,
     } else {
         for (i = 0; i < count; ++i) {
             if (i != 0) ds_buffer_char(detail_text, '+');
-            ds_buffer_append(detail_text, tokens[i]);
+            ds_buffer_append(detail_text, tokens[reverse ? count - i - 1 : i]);
         }
     }
 }
@@ -2098,6 +2108,11 @@ static ds_value ds_eval_dice(ds_exec *exec, ds_ast_t *node) {
         if (modifier->left != NULL) {
             amount_value = ds_eval(exec, modifier->left, 0);
             if (!ds_integer(exec, amount_value, &amount)) { ds_buffer_free(&expression); return ds_null(); }
+            if (amount < 1 && modifier->auxiliary != DS_VM_MIN && modifier->auxiliary != DS_VM_MAX) {
+                ds_set_error(exec->context, DICESCRIPT_ERROR_EVALUATION,
+                             "the number of dice to keep or drop must be positive");
+                exec->flow = DS_FLOW_ERROR; ds_buffer_free(&expression); return ds_null();
+            }
         }
         switch (modifier->auxiliary) {
             case DS_VM_KEEP_HIGH: name = "kh"; break;
@@ -2997,6 +3012,38 @@ static ds_value ds_run_source(ds_exec *parent, ds_frame *frame,
     return ds_run_source_ex(parent, frame, source, expression_only, 0, NULL);
 }
 
+/* Dice, arithmetic or a call: the text is an expression rather than words or a
+ * bare number.  Same rule as upstream IsCalculateExists. */
+static int ds_ast_has_calculation(const ds_ast_t *node) {
+    for (; node != NULL; node = node->next) {
+        switch (node->kind) {
+            case DS_AST_ADD: case DS_AST_SUBTRACT: case DS_AST_MULTIPLY:
+            case DS_AST_DIVIDE: case DS_AST_MODULUS: case DS_AST_POWER:
+            case DS_AST_CALL: case DS_AST_ARRAY_KH: case DS_AST_ARRAY_KL:
+            case DS_AST_CUSTOM_DICE: case DS_AST_DICE: case DS_AST_COC_BONUS:
+            case DS_AST_COC_PENALTY: case DS_AST_FATE: case DS_AST_WOD:
+            case DS_AST_DOUBLE_CROSS:
+                return 1;
+            case DS_AST_COMPUTED: case DS_AST_FUNCTION_DEF:
+                continue;
+            case DS_AST_ASSIGN:     /* &x = 1d6 stores the text, nothing is rolled */
+                if (node->left != NULL && node->left->kind == DS_AST_RAW) continue;
+                break;
+            default:
+                break;
+        }
+        if (ds_ast_has_calculation(node->left) || ds_ast_has_calculation(node->right) ||
+            ds_ast_has_calculation(node->third)) return 1;
+    }
+    return 0;
+}
+
+static int ds_ast_has_blocks(const ds_ast_t *node) {
+    for (; node != NULL; node = node->next)
+        if (node->kind != DS_AST_EXPR_STMT) return 1;
+    return 0;
+}
+
 static ds_value ds_run_source_ex(ds_exec *parent, ds_frame *frame,
                                  const char *source, int expression_only,
                                  int allow_trailing, size_t *consumed_bytes) {
@@ -3017,7 +3064,13 @@ static ds_value ds_run_source_ex(ds_exec *parent, ds_frame *frame,
     child.call_depth = parent->call_depth + 1;
     child.loop_depth = parent->loop_depth;
     child.details = parent->details;
-    if (expression_only) {
+    if (consumed_bytes != NULL)
+        parent->context->has_calculation = ds_ast_has_calculation(parser.root->left);
+    if (consumed_bytes != NULL && !expression_only && parent->context->options.disable_blocks &&
+        parser.root->kind != DS_AST_ST_ROOT && ds_ast_has_blocks(parser.root->left)) {
+        ds_set_error(parent->context, DICESCRIPT_ERROR_UNSUPPORTED_SYNTAX, "block statements are disabled");
+        child.flow = DS_FLOW_ERROR;
+    } else if (expression_only) {
         ds_ast_t *only = parser.root->left;
         if (only == NULL || only->next != NULL || only->kind != DS_AST_EXPR_STMT) {
             ds_set_error(parent->context, DICESCRIPT_ERROR_UNSUPPORTED_SYNTAX, "expression-only entry does not allow statements");
@@ -3043,7 +3096,7 @@ static void ds_value_format(ds_exec *exec, ds_value value,
     if (depth > exec->context->options.max_call_depth) { ds_buffer_append(buffer, "..."); return; }
     switch (value.type) {
         case DICESCRIPT_VALUE_INT: (void)snprintf(number, sizeof(number), "%" PRId64, value.as.integer); ds_buffer_append(buffer, number); break;
-        case DICESCRIPT_VALUE_FLOAT: (void)snprintf(number, sizeof(number), "%.15g", value.as.number); ds_buffer_append(buffer, number); break;
+        case DICESCRIPT_VALUE_FLOAT: ds_format_double(number, sizeof(number), value.as.number); ds_buffer_append(buffer, number); break;
         case DICESCRIPT_VALUE_NULL: ds_buffer_append(buffer, "null"); break;
         case DICESCRIPT_VALUE_STRING:
             if (repr) ds_buffer_char(buffer, '\'');
@@ -3082,6 +3135,7 @@ static void ds_fill_script_result(dicescript_context *context, ds_value value,
     if (value.type == DICESCRIPT_VALUE_INT) { result->integer = value.as.integer; result->number = (double)value.as.integer; }
     if (value.type == DICESCRIPT_VALUE_FLOAT) result->number = value.as.number;
     result->dice_rolls = context->dice_rolls;
+    result->has_calculation = context->has_calculation;
     result->sample_count = context->sample_count;
     if (result->sample_count != 0)
         memcpy(result->samples, context->samples,
@@ -3141,7 +3195,7 @@ void dicescript_context_clear(dicescript_context *context) {
     memset(&context->globals, 0, sizeof(context->globals));
     context->error_kind = DICESCRIPT_ERROR_NONE;
     context->error[0] = '\0'; context->detail[0] = '\0'; context->steps = 0;
-    context->dice_rolls = 0; context->sample_count = 0;
+    context->dice_rolls = 0; context->sample_count = 0; context->has_calculation = 0;
 }
 
 void dicescript_context_set_host_callbacks(dicescript_context *context,
@@ -3248,7 +3302,7 @@ static int ds_context_execute(dicescript_context *context, const char *source,
     context->error_kind = DICESCRIPT_ERROR_NONE; context->error[0] = '\0'; context->detail[0] = '\0'; context->steps = 0;
     memset(&root, 0, sizeof(root)); memset(&frame, 0, sizeof(frame));
     root.context = context; root.frame = &frame; root.source = source; root.source_length = strlen(source);
-    context->dice_rolls = 0; context->sample_count = 0;
+    context->dice_rolls = 0; context->sample_count = 0; context->has_calculation = 0;
     ds_detail_list_init(&details, source, root.source_length);
     root.details = &details;
     if (!expression_only && !context->options.enable_statements) {
@@ -3301,7 +3355,7 @@ static int ds_context_validate_source(dicescript_context *context,
     if (context == NULL || source == NULL || result == NULL) return 0;
     context->error_kind = DICESCRIPT_ERROR_NONE;
     context->error[0] = '\0'; context->detail[0] = '\0'; context->steps = 0;
-    context->dice_rolls = 0; context->sample_count = 0;
+    context->dice_rolls = 0; context->sample_count = 0; context->has_calculation = 0;
     if (!expression_only && !context->options.enable_statements) {
         ds_set_error(context, DICESCRIPT_ERROR_UNSUPPORTED_SYNTAX,
                      "DiceScript statements are disabled");
@@ -3430,7 +3484,7 @@ static int ds_value_json(ds_exec *exec, ds_value value, ds_buffer *buffer, uint3
     switch (value.type) {
         case DICESCRIPT_VALUE_NULL: return ds_buffer_append(buffer, "null");
         case DICESCRIPT_VALUE_INT: (void)snprintf(number, sizeof(number), "%" PRId64, value.as.integer); return ds_buffer_append(buffer, number);
-        case DICESCRIPT_VALUE_FLOAT: (void)snprintf(number, sizeof(number), "%.15g", value.as.number); return ds_buffer_append(buffer, number);
+        case DICESCRIPT_VALUE_FLOAT: ds_format_double(number, sizeof(number), value.as.number); return ds_buffer_append(buffer, number);
         case DICESCRIPT_VALUE_STRING: ds_json_escape(buffer, value.as.string); return !buffer->failed;
         case DICESCRIPT_VALUE_ARRAY:
             ds_buffer_char(buffer, '['); for (i = 0; i < value.as.array->count; ++i) { if (i) ds_buffer_char(buffer, ','); if (!ds_value_json(exec, value.as.array->items[i], buffer, depth + 1)) return 0; } return ds_buffer_char(buffer, ']');
@@ -3483,8 +3537,10 @@ static int ds_value_tagged_json(ds_exec *exec, ds_value value,
             return ds_buffer_append(buffer, number);
         case DICESCRIPT_VALUE_FLOAT:
             if (!isfinite(value.as.number)) goto unsupported;
-            (void)snprintf(number, sizeof(number), "{\"t\":1,\"v\":%.15g}", value.as.number);
-            return ds_buffer_append(buffer, number);
+            ds_buffer_append(buffer, "{\"t\":1,\"v\":");
+            ds_format_double(number, sizeof(number), value.as.number);
+            ds_buffer_append(buffer, number);
+            return ds_buffer_char(buffer, '}');
         case DICESCRIPT_VALUE_STRING:
             ds_buffer_append(buffer, "{\"t\":2,\"v\":");
             ds_json_escape(buffer, value.as.string);

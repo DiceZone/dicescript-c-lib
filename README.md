@@ -23,6 +23,7 @@
 - 自定义骰解析/求值回调、原生函数、原生对象和 `^st` 回调
 - 与上游一致的 tagged VMValue JSON，可保存 computed、数组、字典和函数
 - 源码前缀执行、`matched` / `rest`、嵌套骰与 computed 计算过程
+- `has_calculation` 区分“含骰子或运算的表达式”与单纯的文字、数字；`disable_blocks` 可禁用 `if`、`while`、`func`
 
 安全与嵌入：
 
