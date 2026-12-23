@@ -1150,6 +1150,37 @@ static void test_full_vm_validation_and_samples(void) {
 }
 
 
+static uint64_t random_faces(void *user_data, uint64_t bound) {
+    static const uint64_t faces[] = {4, 0, 5, 2};
+    uint32_t *next = (uint32_t *)user_data;
+    (void)bound;
+    return faces[(*next)++ % 4];
+}
+
+/* The VM parser once read 6kh3 as an array suffix and kl1 as "k" plus a name. */
+static void test_full_vm_keep_and_drop(void) {
+    static const struct { const char *script; const char *expected; } cases[] = {
+        {"4d6kh3", "14"}, {"4d6kh", "6"},  {"4d6kl1", "1"},   {"4d6kl", "1"},    {"4d6kl2", "4"},
+        {"4d6k3", "14"},  {"4d6k", "6"},   {"4d6q2", "4"},    {"4d6q", "1"},     {"4d6dl1", "14"},
+        {"4d6dh1", "9"},  {"4d6dl", "14"}, {"4d6dh", "9"},    {"4d6kh3+1", "15"}, {"4d(6)kh3", "14"},
+        {"4d6kh(1+2)", "14"}, {"[5,1,6]kh2", "11"}, {"[5,1,6]kl", "1"},
+        {"2d6 kh1", "6"},
+    };
+    size_t i;
+    for (i = 0; i < sizeof(cases) / sizeof(cases[0]); ++i) {
+        uint32_t next = 0;
+        dicescript_runtime_options options;
+        dicescript_context *context;
+        dicescript_default_runtime_options(&options);
+        options.dice.random_userdata = &next;
+        options.dice.random = random_faces;
+        context = dicescript_context_create(&options);
+        CHECK(context != NULL);
+        if (context != NULL) expect_text(context, cases[i].script, cases[i].expected);
+        dicescript_context_destroy(context);
+    }
+}
+
 int main(void) {
     test_arithmetic();
     test_common_dice();
@@ -1175,6 +1206,7 @@ int main(void) {
     test_full_vm_validation_and_samples();
     test_upstream_host_intercept_hooks();
     test_upstream_extended_corpus();
+    test_full_vm_keep_and_drop();
     if (failures != 0) {
         fprintf(stderr, "%d test(s) failed\n", failures);
         return 1;

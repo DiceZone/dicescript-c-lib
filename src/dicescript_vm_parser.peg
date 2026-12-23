@@ -265,10 +265,10 @@ unary <- ('+' / "＋") sp e:dice { $$ = ds_vm_ast(auxil, DS_AST_POSITIVE, e, NUL
        / e:dice { $$ = e; }
 
 dice <- e:custom_dice { $$ = e; }
-       / l:dice sp [dD] sp r:postfix m:dice_modifiers {
+       / l:dice sp [dD] sp r:dice_faces m:dice_modifiers {
              $$ = ds_vm_ast(auxil, DS_AST_DICE, l, r, m, $0s, $0e);
          }
-       / [dD] &(sp dice_operand_start) sp r:postfix m:dice_modifiers {
+       / [dD] &(sp dice_operand_start) sp r:dice_faces m:dice_modifiers {
              $$ = ds_vm_ast(auxil, DS_AST_DICE, NULL, r, m, $0s, $0e);
          }
        / l:postfix_no_special sp [dD] sp m:dice_modifiers special_dice_boundary {
@@ -286,17 +286,21 @@ custom_dice <- &{ @custom_length = (ptrdiff_t)ds_vm_custom_match(auxil, $0s); @@
                    $$ = ds_vm_custom_ast(auxil, $0s, $0e);
                }
 
+# After dice faces, kh/kl select dice (4d6kh3); they are array suffixes only elsewhere.
+dice_faces <- e:primary &(sp ("kh" / "kl")) { $$ = e; }
+            / e:postfix { $$ = e; }
+
 dice_operand_start <- [0-9.(+\-] / "＋" / "－"
 
 dice_modifiers <- h:dice_modifier t:dice_modifiers { $$ = ds_vm_chain(h, t); }
                  / { $$ = NULL; }
 
-dice_modifier <- ("kh" / [kK]) sp v:modifier_value { $$ = ds_vm_modifier(auxil, DS_VM_KEEP_HIGH, v, $0s, $0e); }
-               / ("kl" / [qQ]) sp v:modifier_value { $$ = ds_vm_modifier(auxil, DS_VM_KEEP_LOW, v, $0s, $0e); }
+dice_modifier <- ("kl" / [qQ]) sp v:modifier_value { $$ = ds_vm_modifier(auxil, DS_VM_KEEP_LOW, v, $0s, $0e); }
+               / ("kl" / [qQ]) { $$ = ds_vm_modifier(auxil, DS_VM_KEEP_LOW, NULL, $0s, $0e); }
+               / ("kh" / [kK]) sp v:modifier_value { $$ = ds_vm_modifier(auxil, DS_VM_KEEP_HIGH, v, $0s, $0e); }
+               / ("kh" / [kK]) { $$ = ds_vm_modifier(auxil, DS_VM_KEEP_HIGH, NULL, $0s, $0e); }
                / "dh" sp v:modifier_value { $$ = ds_vm_modifier(auxil, DS_VM_DROP_HIGH, v, $0s, $0e); }
                / "dl" sp v:modifier_value { $$ = ds_vm_modifier(auxil, DS_VM_DROP_LOW, v, $0s, $0e); }
-               / ("kh" / [kK]) { $$ = ds_vm_modifier(auxil, DS_VM_KEEP_HIGH, NULL, $0s, $0e); }
-               / ("kl" / [qQ]) { $$ = ds_vm_modifier(auxil, DS_VM_KEEP_LOW, NULL, $0s, $0e); }
                / "dh" { $$ = ds_vm_modifier(auxil, DS_VM_DROP_HIGH, NULL, $0s, $0e); }
                / "dl" { $$ = ds_vm_modifier(auxil, DS_VM_DROP_LOW, NULL, $0s, $0e); }
                / "min" sp v:modifier_value { $$ = ds_vm_modifier(auxil, DS_VM_MIN, v, $0s, $0e); }
