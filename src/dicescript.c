@@ -28,7 +28,19 @@ typedef struct ds_eval_context {
     uint64_t random_state;
     dicescript_error_kind error_kind;
     char error[DICESCRIPT_MAX_ERROR];
+    uintptr_t stack_base;
 } ds_eval_context;
+
+uintptr_t ds_stack_position(void) {
+    volatile char marker = 0;
+    volatile uintptr_t position = (uintptr_t)&marker;
+    return position;
+}
+
+int ds_stack_exhausted(uintptr_t base) {
+    const uintptr_t now = ds_stack_position();
+    return (now > base ? now - base : base - now) > DS_STACK_BUDGET;
+}
 
 static void ds_copy_text(char *target, size_t size, const char *text) {
     if (size == 0) return;
@@ -59,7 +71,12 @@ static void ds_set_eval_error(ds_eval_context *ctx,
 }
 
 int ds_input_getchar(ds_parser_state_t *state) {
-    if (state == NULL || state->input_position >= state->source_length) return -1;
+    if (state == NULL || state->error_kind == DICESCRIPT_ERROR_LIMIT ||
+        state->input_position >= state->source_length) return -1;
+    if (ds_stack_exhausted(state->stack_base)) {
+        ds_set_parser_error(state, DICESCRIPT_ERROR_LIMIT, "expression nesting limit reached");
+        return -1;
+    }
     return (unsigned char)state->source[state->input_position++];
 }
 
@@ -538,7 +555,7 @@ static ds_eval_value ds_eval_node(ds_eval_context *ctx, const ds_node_t *node, u
         ds_set_eval_error(ctx, DICESCRIPT_ERROR_EVALUATION, "invalid expression node");
         return ds_bad_value();
     }
-    if (depth > ctx->options.max_eval_depth) {
+    if (depth > ctx->options.max_eval_depth || ds_stack_exhausted(ctx->stack_base)) {
         ds_set_eval_error(ctx, DICESCRIPT_ERROR_LIMIT, "expression nesting limit reached");
         return ds_bad_value();
     }
@@ -716,6 +733,7 @@ static int ds_parse_expression(const char *expression, uint32_t max_nodes,
     state->source = expression;
     state->source_length = strlen(expression);
     state->node_capacity = max_nodes;
+    state->stack_base = ds_stack_position();
     state->nodes = (ds_node_t *)calloc(max_nodes, sizeof(*state->nodes));
     if (state->nodes == NULL) {
         state->error_kind = DICESCRIPT_ERROR_LIMIT;
@@ -804,6 +822,7 @@ int dicescript_eval(const char *expression, const dicescript_options *options,
     memset(&ctx, 0, sizeof(ctx));
     ctx.options = actual;
     ctx.result = result;
+    ctx.stack_base = ds_stack_position();
     ctx.random_state = actual.seed != 0 ? actual.seed
         : ((uint64_t)time(NULL) ^ (uint64_t)clock() ^ (uint64_t)(uintptr_t)&ctx);
     value = ds_eval_node(&ctx, state.root, 0);

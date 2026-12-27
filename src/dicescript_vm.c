@@ -187,6 +187,7 @@ struct dicescript_context {
     char error[DICESCRIPT_MAX_ERROR];
     char detail[DICESCRIPT_MAX_DETAIL];
     int evaluating_default_faces;
+    uintptr_t stack_base;   /* set while an API call is parsing or running */
 };
 
 typedef struct ds_buffer {
@@ -413,6 +414,11 @@ static int ds_step(ds_exec *exec) {
     if (exec->context->error_kind != DICESCRIPT_ERROR_NONE) return 0;
     if (++exec->context->steps > exec->context->options.max_steps) {
         ds_set_error(exec->context, DICESCRIPT_ERROR_LIMIT, "DiceScript step limit reached");
+        exec->flow = DS_FLOW_ERROR;
+        return 0;
+    }
+    if (ds_stack_exhausted(exec->context->stack_base)) {
+        ds_set_error(exec->context, DICESCRIPT_ERROR_LIMIT, "DiceScript nesting limit reached");
         exec->flow = DS_FLOW_ERROR;
         return 0;
     }
@@ -3050,10 +3056,13 @@ static ds_value ds_run_source_ex(ds_exec *parent, ds_frame *frame,
     ds_vm_parser_t parser;
     ds_exec child;
     ds_value result = ds_null();
+    const uintptr_t outer_stack_base = parent->context->stack_base;
+    if (outer_stack_base == 0) parent->context->stack_base = ds_stack_position();
     if (!ds_parse_source(source, parent->context->options.dice.max_ast_nodes,
                          parent->context, allow_trailing, &parser)) {
         ds_set_error(parent->context, parser.error_kind, parser.error);
         parent->flow = DS_FLOW_ERROR;
+        parent->context->stack_base = outer_stack_base;
         return result;
     }
     memset(&child, 0, sizeof(child));
@@ -3087,6 +3096,7 @@ static ds_value ds_run_source_ex(ds_exec *parent, ds_frame *frame,
         *consumed_bytes = consumed;
     }
     free(parser.nodes);
+    parent->context->stack_base = outer_stack_base;
     return result;
 }
 
@@ -3352,6 +3362,7 @@ static int ds_context_validate_source(dicescript_context *context,
     ds_vm_parser_t parser;
     ds_ast_t *only;
     size_t source_length, consumed;
+    int parsed;
     if (context == NULL || source == NULL || result == NULL) return 0;
     context->error_kind = DICESCRIPT_ERROR_NONE;
     context->error[0] = '\0'; context->detail[0] = '\0'; context->steps = 0;
@@ -3362,8 +3373,11 @@ static int ds_context_validate_source(dicescript_context *context,
         ds_fill_script_result(context, ds_null(), result);
         return 0;
     }
-    if (!ds_parse_source(source, context->options.dice.max_ast_nodes,
-                         context, allow_trailing, &parser)) {
+    context->stack_base = ds_stack_position();
+    parsed = ds_parse_source(source, context->options.dice.max_ast_nodes,
+                             context, allow_trailing, &parser);
+    context->stack_base = 0;
+    if (!parsed) {
         ds_set_error(context, parser.error_kind, parser.error);
         ds_fill_script_result(context, ds_null(), result);
         return 0;
@@ -3831,7 +3845,13 @@ int dicescript_context_get_serialized(dicescript_context *context,
 }
 
 int ds_vm_input_getchar(ds_vm_parser_t *state) {
-    if (state == NULL || state->input_position >= state->source_length) return -1;
+    if (state == NULL || state->error_kind == DICESCRIPT_ERROR_LIMIT ||
+        state->input_position >= state->source_length) return -1;
+    if (ds_stack_exhausted(state->context->stack_base)) {
+        state->error_kind = DICESCRIPT_ERROR_LIMIT;
+        (void)snprintf(state->error, sizeof(state->error), "DiceScript nesting limit reached");
+        return -1;
+    }
     return (unsigned char)state->source[state->input_position++];
 }
 

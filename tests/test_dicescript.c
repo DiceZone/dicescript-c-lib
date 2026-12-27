@@ -1247,7 +1247,47 @@ static void test_bonus_die_on_round_tens(void) {
     CHECK(result.ok && result.integer == 50);
 }
 
+/* Nesting is limited by the stack it uses, so hostile input fails instead of
+ * overflowing the thread stack.  Ordinary long scripts stay unaffected. */
+static void test_nesting_limit(void) {
+    static const struct { const char *head, *middle, *tail; } forms[] = {
+        {"(", "1", ")"}, {"(", "", ""}, {"[", "1", "]"}, {"-(", "1", ")"}, {"d(", "1", ")"},
+        {"{'a':", "1", "}"}, {"abs(", "1", ")"}, {"if 1 {", "1", "}"}, {"func f(){", "1", "}"},
+        {"1?", "1", ":1"}, {"x=", "1", ""}, {"&x=", "1", ""}, {"1;", "1", ""}, {"1\n", "1", ""},
+        {"1+", "1", ""}, {"1**", "1", ""}, {"[1,", "1", "]"}
+    };
+    const size_t repeat = 20000;
+    dicescript_runtime_options options;
+    dicescript_context *context;
+    dicescript_script_result *script = (dicescript_script_result *)malloc(sizeof(*script));
+    dicescript_result *legacy = (dicescript_result *)malloc(sizeof(*legacy));
+    size_t i, n;
+    dicescript_default_runtime_options(&options);
+    context = dicescript_context_create(&options);
+    CHECK(context != NULL && script != NULL && legacy != NULL);
+    for (i = 0; i < sizeof(forms) / sizeof(forms[0]); ++i) {
+        const size_t head = strlen(forms[i].head), middle = strlen(forms[i].middle), tail = strlen(forms[i].tail);
+        char *text = (char *)malloc(repeat * (head + tail) + middle + 1), *at = text;
+        CHECK(text != NULL);
+        for (n = 0; n < repeat; ++n, at += head) memcpy(at, forms[i].head, head);
+        memcpy(at, forms[i].middle, middle); at += middle;
+        for (n = 0; n < repeat; ++n, at += tail) memcpy(at, forms[i].tail, tail);
+        *at = '\0';
+        CHECK(!dicescript_context_run(context, text, script));
+        CHECK(!dicescript_context_validate_script(context, text, script));
+        CHECK(!dicescript_validate(text, legacy));
+        CHECK(!dicescript_eval(text, NULL, legacy));
+        free(text);
+    }
+    CHECK(dicescript_context_run(context, "((((((((((1+2))))))))))", script) && script->integer == 3);
+    CHECK(dicescript_context_run(context, "func f(n) { if n < 1 { return 0 } return n + f(n - 1) } f(40)", script) &&
+          script->integer == 820);
+    dicescript_context_destroy(context);
+    free(script); free(legacy);
+}
+
 int main(void) {
+    test_nesting_limit();
     test_arithmetic();
     test_common_dice();
     test_short_circuit_and_validation();

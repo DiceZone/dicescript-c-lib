@@ -2,6 +2,7 @@
 #define DICESCRIPT_VM_INTERNAL_H
 
 #include "dicescript/dicescript.h"
+#include "dicescript_stack.h"
 
 #include <stddef.h>
 #include <stdint.h>

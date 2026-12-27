@@ -2,6 +2,7 @@
 #define DICESCRIPT_INTERNAL_H
 
 #include "dicescript/dicescript.h"
+#include "dicescript_stack.h"
 
 #include <stddef.h>
 #include <stdint.h>
@@ -82,6 +83,7 @@ typedef struct ds_parser_state {
     int parser_error;
     dicescript_error_kind error_kind;
     char error[DICESCRIPT_MAX_ERROR];
+    uintptr_t stack_base;
 } ds_parser_state_t;
 
 int ds_input_getchar(ds_parser_state_t *state);
