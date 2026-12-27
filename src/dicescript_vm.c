@@ -3844,14 +3844,18 @@ int dicescript_context_get_serialized(dicescript_context *context,
     ds_buffer_free(&output); free(ancestors); return ok;
 }
 
-int ds_vm_input_getchar(ds_vm_parser_t *state) {
-    if (state == NULL || state->error_kind == DICESCRIPT_ERROR_LIMIT ||
-        state->input_position >= state->source_length) return -1;
-    if (ds_stack_exhausted(state->context->stack_base)) {
+int ds_vm_input_too_deep(ds_vm_parser_t *state) {
+    if (!ds_stack_exhausted(state->context->stack_base)) return 0;
+    if (state->error_kind != DICESCRIPT_ERROR_LIMIT) {
         state->error_kind = DICESCRIPT_ERROR_LIMIT;
         (void)snprintf(state->error, sizeof(state->error), "DiceScript nesting limit reached");
-        return -1;
     }
+    return 1;
+}
+
+int ds_vm_input_getchar(ds_vm_parser_t *state) {
+    if (state == NULL || state->error_kind == DICESCRIPT_ERROR_LIMIT ||
+        state->input_position >= state->source_length || ds_vm_input_too_deep(state)) return -1;
     return (unsigned char)state->source[state->input_position++];
 }
 

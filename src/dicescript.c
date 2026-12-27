@@ -70,13 +70,15 @@ static void ds_set_eval_error(ds_eval_context *ctx,
     va_end(args);
 }
 
+int ds_input_too_deep(ds_parser_state_t *state) {
+    if (!ds_stack_exhausted(state->stack_base)) return 0;
+    ds_set_parser_error(state, DICESCRIPT_ERROR_LIMIT, "expression nesting limit reached");
+    return 1;
+}
+
 int ds_input_getchar(ds_parser_state_t *state) {
     if (state == NULL || state->error_kind == DICESCRIPT_ERROR_LIMIT ||
-        state->input_position >= state->source_length) return -1;
-    if (ds_stack_exhausted(state->stack_base)) {
-        ds_set_parser_error(state, DICESCRIPT_ERROR_LIMIT, "expression nesting limit reached");
-        return -1;
-    }
+        state->input_position >= state->source_length || ds_input_too_deep(state)) return -1;
     return (unsigned char)state->source[state->input_position++];
 }
 

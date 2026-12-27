@@ -16,6 +16,7 @@
 #define PCC_VERSION "3.1.0"
 
 #define PCC_GETCHAR(auxil) ds_input_getchar(auxil)
+#define DS_TOO_DEEP(auxil) ds_input_too_deep(auxil)
 #define PCC_ERROR(auxil) ds_parser_error(auxil)
 
 #if !defined __has_attribute || defined _MSC_VER
@@ -1114,6 +1115,7 @@ static pcc_bool_t pcc_apply_rule(pcc_context_t *ctx, pcc_rule_t rule, pcc_thunk_
 
 static void pcc_do_action(pcc_context_t *ctx, const pcc_thunk_array_t *thunks, pcc_value_t *value) {
     size_t i;
+    if (DS_TOO_DEEP(ctx->auxil)) return;
     for (i = 0; i < thunks->n; i++) {
         pcc_thunk_t *const thunk = thunks->p[i];
         switch (thunk->type) {

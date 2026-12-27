@@ -87,6 +87,7 @@ typedef struct ds_parser_state {
 } ds_parser_state_t;
 
 int ds_input_getchar(ds_parser_state_t *state);
+int ds_input_too_deep(ds_parser_state_t *state);
 void ds_parser_error(ds_parser_state_t *state);
 ds_node_t *ds_node_new(ds_parser_state_t *state, ds_node_kind kind,
                        ds_node_t *left, ds_node_t *right, ds_node_t *third,

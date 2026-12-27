@@ -8,10 +8,12 @@
  * from chat messages, so stop while the thread still has stack left: the limits
  * leave half of the smallest default thread stack (512 KiB for secondary threads
  * on Apple platforms, 1 MiB elsewhere). */
+#ifndef DS_STACK_BUDGET
 #if defined(__APPLE__)
 #define DS_STACK_BUDGET ((size_t)256 * 1024)
 #else
 #define DS_STACK_BUDGET ((size_t)512 * 1024)
+#endif
 #endif
 
 /* Approximate address of the caller's frame, and whether more than the budget

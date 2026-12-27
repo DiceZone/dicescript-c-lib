@@ -127,6 +127,7 @@ typedef struct ds_vm_parser {
 } ds_vm_parser_t;
 
 int ds_vm_input_getchar(ds_vm_parser_t *state);
+int ds_vm_input_too_deep(ds_vm_parser_t *state);
 void ds_vm_parser_error(ds_vm_parser_t *state);
 ds_ast_t *ds_vm_ast(ds_vm_parser_t *state, ds_ast_kind kind,
                     ds_ast_t *left, ds_ast_t *right, ds_ast_t *third,
